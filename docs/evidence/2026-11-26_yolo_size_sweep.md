@@ -5,7 +5,7 @@
 **질문.** 같은 층별 민감도 표로 평균 4.5–7비트 예산을 풀면, 균일 INT8(평균 8.05비트)보다 작은 크기에서
 원본에 가까운 COCO mAP를 지키는 지점이 있는가. 있다면 그중 가장 작은 크기를 배포 크기로 추천한다.
 
-- **표:** `/scratch/uceeeee/tricast/qzyolo_runs/r1/table.json` (SHA-256 `dcdd83ec…72aa`, 2026-11-11 측정). 새로 재지 않는다.
+- **표:** `/scratch/tricast/qzyolo_runs/r1/table.json` (SHA-256 `dcdd83ec…72aa`, 2026-11-11 측정). 새로 재지 않는다.
 - **셋업:** `scripts/quantizer/yolo_tune.py`의 `SWEEP` — `auto_b450`, `auto_b500`, `auto_b550`, `auto_b600`, `auto_b700`
   (예산 = 평균 비트 9/2, 5, 11/2, 6, 7). 기존 셋업(`native`, 균일 INT8/4/3, 경험칙, `auto_iso_*`)은 다시 재지 않는다.
 - **풀이·평가:** 기존과 같은 다중 선택 배낭(`solve`)과 같은 평가(`evaluate`: COCO val2017 중 보정 128장을 뺀 4,872장,
@@ -15,7 +15,7 @@
 - **읽는 법:** 추천은 평가 4,872장으로 고른다. 이것은 배포 전 수용 시험이며, 고르지 않은 별도 데이터에서의 일반화 주장이 아니다.
   균일 INT8과의 비교는 같은 4,872장, 같은 전처리·후처리에서의 크기 차이와 mAP 차이로만 말한다.
 
-실행 트리: 작업 트리 스냅샷 `/scratch/uceeeee/tricast/qzsweep_20261126T0840Z` (HEAD `26fc532` + 미커밋 export 작업 +
+실행 트리: 작업 트리 스냅샷 `/scratch/tricast/qzsweep_20261126T0840Z` (HEAD `26fc532` + 미커밋 export 작업 +
 `SWEEP`), `yolo_tune.py` SHA-256 `5f3a131c26f219a4f3cd3fab6a4b1b032b615e50bed93c786bc8ea95cc82c832`.
 결과 파일의 `env.git_dirty`는 그래서 true다. ONNX·배포 단계는 두 번째 스냅샷 `qzsweep_20261126T0853Z`
 (`yolo_tune.py` SHA-256 `f689f2ae…6c0c`, `--int3` 저장 옵션 추가)에서 돌렸다. 커밋한 파일(`62d4e615…5630`)은 그 뒤
@@ -81,10 +81,10 @@ IR의 86개 코드 묶음이 원본과 같았다. 시연 사진 3장의 원시 �
 
 ## 3. 재현
 
-UCL CPU 호스트(`cpu_cap`, 16코어)에서 실행했다. 경로는 클러스터 기준이며 로그는 각 단계의 `YOLO_*_DONE` 또는 `YOLO_FAIL`로 끝난다.
+Linux CPU 호스트(`cpu_cap`, 16코어)에서 실행했다. 경로는 클러스터 기준이며 로그는 각 단계의 `YOLO_*_DONE` 또는 `YOLO_FAIL`로 끝난다.
 
 ```bash
-W=/scratch/uceeeee/tricast/qzyolo_runs
+W=/scratch/tricast/qzyolo_runs
 cp $W/r1/table.json $W/r2/                      # 같은 표 (SHA-256 dcdd83ec…)
 python scripts/quantizer/yolo_tune.py solve    --work $W/r2
 python scripts/quantizer/yolo_tune.py evaluate --work $W/r2  --setups auto_b450,auto_b500,auto_b550
@@ -101,4 +101,4 @@ python scripts/quantizer/pack_index.py --out app/web/demo/autotune/packages.json
 OpenVINO·TensorRT 확인은 2026-11-26 런타임 기록([runtime_interop](2026-11-26_runtime_interop.md))과 같은
 방법이다: OpenVINO는 `scripts/quantizer/openvino_export.py --task detector --gather-split-conv-inputs`로 만든 IR을
 CPU로, TensorRT는 `scripts/quantizer/tensorrt_export.py`로 만든 plan을 A100에서 실행해 같은 4,872장으로 채점한다.
-실행 스크립트·로그: 로컬 `runs/20261126T0840Z_yolo_sweep/`, 클러스터 `/scratch/uceeeee/tricast/deploy_20261126T0840Z/`.
+실행 스크립트·로그: 로컬 `runs/20261126T0840Z_yolo_sweep/`, 클러스터 `/scratch/tricast/deploy_20261126T0840Z/`.

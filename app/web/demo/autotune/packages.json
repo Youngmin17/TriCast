@@ -212,7 +212,7 @@
     "env": {
      "onnx": "1.19.1",
      "onnxruntime": "1.23.2",
-     "host": "monaco.ee.ucl.ac.uk",
+     "host": "compute-node",
      "git_sha": "6bc78e6dd5c2835d3057ecc1e892a97e3c54c6c6",
      "utc": "2026-11-13T06:17:08+00:00"
     }
@@ -263,7 +263,7 @@
     "env": {
      "onnx": "1.19.1",
      "onnxruntime": "1.23.2",
-     "host": "monaco.ee.ucl.ac.uk",
+     "host": "compute-node",
      "git_sha": "6bc78e6dd5c2835d3057ecc1e892a97e3c54c6c6",
      "utc": "2026-11-13T06:17:08+00:00"
     }
@@ -314,7 +314,7 @@
     "env": {
      "onnx": "1.19.1",
      "onnxruntime": "1.23.2",
-     "host": "monaco.ee.ucl.ac.uk",
+     "host": "compute-node",
      "git_sha": "6bc78e6dd5c2835d3057ecc1e892a97e3c54c6c6",
      "utc": "2026-11-13T06:17:08+00:00"
     }
@@ -362,7 +362,7 @@
     "env": {
      "onnx": "1.19.1",
      "onnxruntime": "1.23.2",
-     "host": "monaco.ee.ucl.ac.uk",
+     "host": "compute-node",
      "git_sha": "6bc78e6dd5c2835d3057ecc1e892a97e3c54c6c6",
      "utc": "2026-11-13T04:29:52+00:00"
     }
@@ -412,7 +412,7 @@
     "env": {
      "onnx": "1.19.1",
      "onnxruntime": "1.23.2",
-     "host": "monaco.ee.ucl.ac.uk",
+     "host": "compute-node",
      "git_sha": "6bc78e6dd5c2835d3057ecc1e892a97e3c54c6c6",
      "utc": "2026-11-13T06:17:08+00:00"
     }
@@ -464,7 +464,7 @@
     "env": {
      "onnx": "1.19.1",
      "onnxruntime": "1.23.2",
-     "host": "canterbury.ee.ucl.ac.uk",
+     "host": "compute-node",
      "git_sha": "26fc532461ca65578f715f98672de585bfdbc8df",
      "utc": "2026-11-26T08:56:28+00:00"
     },
@@ -517,7 +517,7 @@
     "env": {
      "onnx": "1.19.1",
      "onnxruntime": "1.23.2",
-     "host": "oslo.ee.ucl.ac.uk",
+     "host": "compute-node",
      "git_sha": "26fc532461ca65578f715f98672de585bfdbc8df",
      "utc": "2026-11-26T09:04:18+00:00"
     },
@@ -629,7 +629,7 @@
     "env": {
      "onnx": "1.19.1",
      "onnxruntime": "1.23.2",
-     "host": "canterbury.ee.ucl.ac.uk",
+     "host": "compute-node",
      "git_sha": "26fc532461ca65578f715f98672de585bfdbc8df",
      "utc": "2026-11-26T09:16:12+00:00"
     },
@@ -682,7 +682,7 @@
     "env": {
      "onnx": "1.19.1",
      "onnxruntime": "1.23.2",
-     "host": "canterbury.ee.ucl.ac.uk",
+     "host": "compute-node",
      "git_sha": "26fc532461ca65578f715f98672de585bfdbc8df",
      "utc": "2026-11-26T08:56:28+00:00"
     },
@@ -735,7 +735,7 @@
     "env": {
      "onnx": "1.19.1",
      "onnxruntime": "1.23.2",
-     "host": "bradford.ee.ucl.ac.uk",
+     "host": "compute-node",
      "git_sha": "26fc532461ca65578f715f98672de585bfdbc8df",
      "utc": "2026-11-26T09:03:14+00:00"
     },

@@ -14,7 +14,7 @@
   8번의 transformer 호출로 한 장을 만든다 (모델 카드의 8 NFE, guidance 0). diffusers 0.39 의 기본 시그마(linspace(1, 1/N, N))
   에서는 `num_inference_steps=8` 이 8번 호출이다 — 카드 예시의 9 는 이전 스케줄 기준이며, 9 로 두면 9번 호출되는 것을 refs 첫
   실행이 잡았다 (프롬프트 4개에 36번).
-- 실행: UCL V100-PCIE-32GB (athens · london), `gpu_cap` 경유, 클러스터 conda `tricast` (torch 2.8.0+cu128,
+- 실행: V100-PCIE-32GB (athens · london), `gpu_cap` 경유, 클러스터 conda `tricast` (torch 2.8.0+cu128,
   transformers 4.55.2) + diffusers 0.39.0 · Pillow 11.3.0 (별도 경로 `pydeps_diff`, 기존 환경은 그대로). HF 오프라인, seed 42.
 - 정밀도: **FP32**. 체크포인트의 transformer 가 FP32 로 저장돼 있고, V100 시험(2026-11-14 05:10 UTC)에서 FP16 은 512 · 1024 px
   모두 latent 가 유한하지 않았다 (값 범위 초과). BF16 은 V100 에서 에뮬레이션뿐이다 (행렬곱이 돌기는 하나 매우 느림).
@@ -80,7 +80,7 @@ Codex(읽기 전용)가 스크립트 · 화면 · 이 절을 반박 검토해 10
 
 ## 2. 실행
 
-모두 2026-11-14 (UTC), UCL athens V100-PCIE-32GB, `gpu_cap` 경유. 스크립트는 SHA-256 앞 8자리, 사본은 클러스터의 `qzbench_*` 트리.
+모두 2026-11-14 (UTC), Linux cluster (athens) V100-PCIE-32GB, `gpu_cap` 경유. 스크립트는 SHA-256 앞 8자리, 사본은 클러스터의 `qzbench_*` 트리.
 
 | 단계 | 시각 | 자원 | 스크립트 | 결과 |
 |---|---|---|---|---|

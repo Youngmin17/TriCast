@@ -88,4 +88,4 @@ PPL 은 arm 당 약 20분).
 
 ---
 
-<sub>원자료: `runs/20261013_quantizer_w1/` (git 에 넣지 않음 — `recipes/selection.json`, `recipes/random_seeds.json`, `ppl_base/`, `ppl_sel/`, `ppl_seeds/`, `report/mxfp4_w_a/`), 클러스터 `/scratch/uceeeee/tricast/qz_w1`. 해시와 실행 환경은 [측정 기록](../evidence/2026-10-13_quantizer_runs.md).</sub>
+<sub>원자료: `runs/20261013_quantizer_w1/` (git 에 넣지 않음 — `recipes/selection.json`, `recipes/random_seeds.json`, `ppl_base/`, `ppl_sel/`, `ppl_seeds/`, `report/mxfp4_w_a/`), 클러스터 `/scratch/tricast/qz_w1`. 해시와 실행 환경은 [측정 기록](../evidence/2026-10-13_quantizer_runs.md).</sub>

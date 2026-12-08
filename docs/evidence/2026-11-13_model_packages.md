@@ -41,7 +41,7 @@ python scripts/quantizer/pack_index.py --out app/web/demo/autotune/packages.json
   --onnx yolo11n=runs/20261113_pack/yolo_onnx/onnx --onnx-copy app/web/demo/autotune/packages/yolo11n
 ```
 
-기록 (저장소 밖 `runs/20261113_pack/`, 패키지 파일 자체는 클러스터 `/scratch/uceeeee/tricast/packages/`): `*/manifest.json` ·
+기록 (저장소 밖 `runs/20261113_pack/`, 패키지 파일 자체는 클러스터 `/scratch/tricast/packages/`): `*/manifest.json` ·
 `*/quant_config.json` · `*.run_codes.json` · `logs/` (`pack_q06b.log` · `pack_q8b.log` · `qz10_packrun.log` · `yolo_onnx.log`) ·
 `yolo_onnx/onnx/` (ONNX 5개 + `onnx_*.json`).
 

@@ -65,7 +65,7 @@
 
 ## 2. 실행
 
-- 실행기: `/scratch/uceeeee/tricast/qbench_run.sh` (gpu_cap 경유; 트리 확인 → `tune_bench.py recipes` → `record`; 표지
+- 실행기: `/scratch/tricast/qbench_run.sh` (gpu_cap 경유; 트리 확인 → `tune_bench.py recipes` → `record`; 표지
   `QBENCH_START` / `QBENCH_DONE` / `QBENCH_FAIL`, 기록기는 `BENCH_PART` · `OK` · `BENCH_DONE`). 환경: 클러스터 conda `tricast`
   (torch 2.8.0+cu128, lm_eval 0.4.13, datasets 4.8.5), `HF_*_OFFLINE=1`, `CUBLAS_WORKSPACE_CONFIG=:4096:8`, seed 42, bf16,
   lm-eval 배치 32.
@@ -75,10 +75,10 @@
 
 ```bash
 # 8B (berlin H200, gpu_cap 1칸): 짝부터
-T=/scratch/uceeeee/tricast/qzbench_4 O=/scratch/uceeeee/tricast/qbench/q8b M=Qwen/Qwen3-8B \
+T=/scratch/tricast/qzbench_4 O=/scratch/tricast/qbench/q8b M=Qwen/Qwen3-8B \
   R=b968826d9c46dd6066d109eabc6255188de91218 B=app/web/demo/autotune/qwen3-8b/bundle.json \
   SETUPS="native u_gptq_int3 auto_3.15 u_gptq_int4 auto_4.16 u_gptq_int2 auto_2.50" \
-  CACHE=/tmp/uceeeee_q8b_cache LABEL=qbench_q8b bash qbench_run.sh
+  CACHE=/tmp/tricast_q8b_cache LABEL=qbench_q8b bash qbench_run.sh
 # 0.6B (malmo H100, 두 칸 — 레시피 폴더는 칸마다, 보정 캐시는 공유: 원자적 쓰기)
 … O=…/qbench/q06b_a SETUPS="native u_rht_gptq_int4 u_awq_clip_int4 iso_4.16 u_awq_clip_int3 u_rht_gptq_int3 iso_3.15 \
   u_rht_gptq_int2 auto_2.50 u_hqq_int2" …
@@ -94,7 +94,7 @@ python scripts/quantizer/tune_bench.py export --bench <기록 폴더> --bundle a
 ### 3.1 Qwen3-0.6B (malmo H100 NVL, 트리 `qzbench_4` = `00f9958` + 작업 트리, 2026-11-11 23:14 – 11-12 00:45 UTC)
 
 - 기록: 셋업 19개 (원본 + 크기 4.25 비트 이하의 한 방법 12개 + Auto-tune 6개), 셋업마다 305–462 s. 로그
-  `/scratch/uceeeee/tricast/logs/qbench_q06b_{a,b,c}.log`, 기록 `…/qbench/q06b_{a,b,c}/bench/` → 여기 `runs/20261112_bench/q06b/`
+  `/scratch/tricast/logs/qbench_q06b_{a,b,c}.log`, 기록 `…/qbench/q06b_{a,b,c}/bench/` → 여기 `runs/20261112_bench/q06b/`
   (git 밖) → `app/web/demo/autotune/benchmarks.json`.
 - 레인 a 는 셋업 4개를 기록한 뒤 같은 GPU 0 에 다른 사용자의 vLLM(75 GB)이 올라와 MMLU 단계에서 6번 OOM 으로 실패했다 (기록
   없음). 같은 6개를 레인 c 가 GPU 2 에서 다시 쟀다 (`GPU_CAP_BAD` 로 그 사용자가 쓰는 0 · 1 · 3 을 이번 청구에서만 뺌).

@@ -169,7 +169,7 @@
     "datasets": "4.8.5"
    },
    "utc": "2026-11-11T23:47:42.450744+00:00",
-   "hostname": "berlin.ee.ucl.ac.uk"
+   "hostname": "compute-node"
   }
  },
  "setups": {
@@ -227,7 +227,7 @@
      "datasets": "4.8.5"
     },
     "utc": "2026-11-12T04:16:19.010595+00:00",
-    "hostname": "berlin.ee.ucl.ac.uk"
+    "hostname": "compute-node"
    }
   },
   "5f3ba6f18ee37da53ab300257ea8f775bf75244a576663bbccbb78d9178390bf": {
@@ -284,7 +284,7 @@
      "datasets": "4.8.5"
     },
     "utc": "2026-11-12T06:20:46.608011+00:00",
-    "hostname": "berlin.ee.ucl.ac.uk"
+    "hostname": "compute-node"
    }
   },
   "95ff9632b9ecf91cbf90756f814a60665d0ce13e9e0340de0f2abf21e09dbc0d": {
@@ -341,7 +341,7 @@
      "datasets": "4.8.5"
     },
     "utc": "2026-11-13T01:26:22.400498+00:00",
-    "hostname": "berlin.ee.ucl.ac.uk"
+    "hostname": "compute-node"
    }
   },
   "89307fc4562157363424401fae2abe64f00666b9425e3e165d27772df1842638": {
@@ -398,7 +398,7 @@
      "datasets": "4.8.5"
     },
     "utc": "2026-11-12T05:31:04.749885+00:00",
-    "hostname": "berlin.ee.ucl.ac.uk"
+    "hostname": "compute-node"
    }
   },
   "c3aa8a5bfe127c4d5c49f52f3b7331d3af5d1e7e2d054cc28bbf25e3bd6ca707": {
@@ -455,7 +455,7 @@
      "datasets": "4.8.5"
     },
     "utc": "2026-11-12T00:46:58.310372+00:00",
-    "hostname": "berlin.ee.ucl.ac.uk"
+    "hostname": "compute-node"
    }
   },
   "0c0939b80cf6b94609a65db44e2e7a891d4140780fec2e9ab2697c7ce9bd1cdd": {
@@ -512,7 +512,7 @@
      "datasets": "4.8.5"
     },
     "utc": "2026-11-12T02:31:45.952375+00:00",
-    "hostname": "berlin.ee.ucl.ac.uk"
+    "hostname": "compute-node"
    }
   },
   "85392373a498bac95e3d693de8739dd2c1d1f5e9b72d3b7ca2151d65db1c9a40": {
@@ -569,7 +569,7 @@
      "datasets": "4.8.5"
     },
     "utc": "2026-11-12T03:21:02.407663+00:00",
-    "hostname": "berlin.ee.ucl.ac.uk"
+    "hostname": "compute-node"
    }
   },
   "115245e99631306129763c9968280d56b0544bd1ce2e975a6f522340bc4c6d74": {
@@ -626,7 +626,7 @@
      "datasets": "4.8.5"
     },
     "utc": "2026-11-11T23:57:34.134966+00:00",
-    "hostname": "berlin.ee.ucl.ac.uk"
+    "hostname": "compute-node"
    }
   },
   "8ea93a35b3eadffdd809deb670564dc366f89290918b13cd01a4a0969268f7af": {
@@ -683,7 +683,7 @@
      "datasets": "4.8.5"
     },
     "utc": "2026-11-12T01:37:55.608823+00:00",
-    "hostname": "berlin.ee.ucl.ac.uk"
+    "hostname": "compute-node"
    }
   }
  },

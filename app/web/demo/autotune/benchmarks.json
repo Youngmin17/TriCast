@@ -169,7 +169,7 @@
     "datasets": "4.8.5"
    },
    "utc": "2026-11-11T23:14:47.530531+00:00",
-   "hostname": "malmo.ee.ucl.ac.uk"
+   "hostname": "compute-node"
   }
  },
  "setups": {
@@ -227,7 +227,7 @@
      "datasets": "4.8.5"
     },
     "utc": "2026-11-12T00:33:49.945560+00:00",
-    "hostname": "malmo.ee.ucl.ac.uk"
+    "hostname": "compute-node"
    }
   },
   "df5196287c7d5cd6bd8522119d7575e6c5bfb5d603ca359b8b2ecb1ef8798b5f": {
@@ -284,7 +284,7 @@
      "datasets": "4.8.5"
     },
     "utc": "2026-11-12T00:02:26.078567+00:00",
-    "hostname": "malmo.ee.ucl.ac.uk"
+    "hostname": "compute-node"
    }
   },
   "cacf6b5a3e3354e5a45f59222e55c4f52b441bce25ebc18e214985b091f65fe1": {
@@ -341,7 +341,7 @@
      "datasets": "4.8.5"
     },
     "utc": "2026-11-11T23:44:36.167680+00:00",
-    "hostname": "malmo.ee.ucl.ac.uk"
+    "hostname": "compute-node"
    }
   },
   "f62c948b692c5d7132db02d0a5e8fc15127d5531980367793db1c8b55b7fcbf9": {
@@ -398,7 +398,7 @@
      "datasets": "4.8.5"
     },
     "utc": "2026-11-11T23:28:01.623539+00:00",
-    "hostname": "malmo.ee.ucl.ac.uk"
+    "hostname": "compute-node"
    }
   },
   "86dc8e73ec3e5f79dabc3034699e159bedc6e451d25f726bbc5280d51de1b6bf": {
@@ -455,7 +455,7 @@
      "datasets": "4.8.5"
     },
     "utc": "2026-11-12T00:21:40.065597+00:00",
-    "hostname": "malmo.ee.ucl.ac.uk"
+    "hostname": "compute-node"
    }
   },
   "f4cd83d2c5dc67d09a2912904614b93d60939d0302962ccd2fccdcd5cf736fa7": {
@@ -512,7 +512,7 @@
      "datasets": "4.8.5"
     },
     "utc": "2026-11-11T23:31:34.064709+00:00",
-    "hostname": "malmo.ee.ucl.ac.uk"
+    "hostname": "compute-node"
    }
   },
   "17c9e60c9d83a1f0778d6f1f6ec869a8633d510f17524767ed6182353d57618e": {
@@ -569,7 +569,7 @@
      "datasets": "4.8.5"
     },
     "utc": "2026-11-12T00:09:46.006409+00:00",
-    "hostname": "malmo.ee.ucl.ac.uk"
+    "hostname": "compute-node"
    }
   },
   "6cb5beb7582daad500381119a606d2d1e198c27c6ea20f3442824d02470d823d": {
@@ -626,7 +626,7 @@
      "datasets": "4.8.5"
     },
     "utc": "2026-11-11T23:25:11.205597+00:00",
-    "hostname": "malmo.ee.ucl.ac.uk"
+    "hostname": "compute-node"
    }
   },
   "f46f9b3e1e784affc237c6b8d503490591a6e4b6577476a0d457b4132b1615a2": {
@@ -683,7 +683,7 @@
      "datasets": "4.8.5"
     },
     "utc": "2026-11-11T23:38:56.385485+00:00",
-    "hostname": "malmo.ee.ucl.ac.uk"
+    "hostname": "compute-node"
    }
   },
   "93a95cf7f41df700ca99b8ad6c2d643b0b32dbb5a01e21425591b2e5b62e8acb": {
@@ -740,7 +740,7 @@
      "datasets": "4.8.5"
     },
     "utc": "2026-11-11T23:21:57.568460+00:00",
-    "hostname": "malmo.ee.ucl.ac.uk"
+    "hostname": "compute-node"
    }
   },
   "85392373a498bac95e3d693de8739dd2c1d1f5e9b72d3b7ca2151d65db1c9a40": {
@@ -797,7 +797,7 @@
      "datasets": "4.8.5"
     },
     "utc": "2026-11-11T23:55:54.949501+00:00",
-    "hostname": "malmo.ee.ucl.ac.uk"
+    "hostname": "compute-node"
    }
   },
   "115245e99631306129763c9968280d56b0544bd1ce2e975a6f522340bc4c6d74": {
@@ -854,7 +854,7 @@
      "datasets": "4.8.5"
     },
     "utc": "2026-11-11T23:33:49.486300+00:00",
-    "hostname": "malmo.ee.ucl.ac.uk"
+    "hostname": "compute-node"
    }
   },
   "8ea93a35b3eadffdd809deb670564dc366f89290918b13cd01a4a0969268f7af": {
@@ -911,7 +911,7 @@
      "datasets": "4.8.5"
     },
     "utc": "2026-11-11T23:14:48.100133+00:00",
-    "hostname": "malmo.ee.ucl.ac.uk"
+    "hostname": "compute-node"
    }
   },
   "06cad1dc1975beeb7b65f00cd6e2abe3310b6fd5ca0f3c04024cdf845ce7cb9a": {
@@ -959,7 +959,7 @@
      "datasets": "4.8.5"
     },
     "utc": "2026-11-12T00:39:43.662526+00:00",
-    "hostname": "malmo.ee.ucl.ac.uk"
+    "hostname": "compute-node"
    }
   },
   "eee29d5f00841fa1759dff658e52cd332f957309f38c0161b817f05a043adc85": {
@@ -1007,7 +1007,7 @@
      "datasets": "4.8.5"
     },
     "utc": "2026-11-11T23:50:50.276077+00:00",
-    "hostname": "malmo.ee.ucl.ac.uk"
+    "hostname": "compute-node"
    }
   },
   "ccf89552cfd6860eab3e5005d1640dc36143cc3c2debcc82493e0a36e70c25c6": {
@@ -1064,7 +1064,7 @@
      "datasets": "4.8.5"
     },
     "utc": "2026-11-12T00:27:44.063053+00:00",
-    "hostname": "malmo.ee.ucl.ac.uk"
+    "hostname": "compute-node"
    }
   },
   "baeeed85e4078722975756895e09b2aebc8e3c8237a7e380e05c8a9802443528": {
@@ -1121,7 +1121,7 @@
      "datasets": "4.8.5"
     },
     "utc": "2026-11-12T00:15:33.054873+00:00",
-    "hostname": "malmo.ee.ucl.ac.uk"
+    "hostname": "compute-node"
    }
   },
   "1a6738e7e2b8581e5abcf538896958df51d590d45130737d9e2a5abe9792694e": {
@@ -1178,7 +1178,7 @@
      "datasets": "4.8.5"
     },
     "utc": "2026-11-11T23:17:29.153218+00:00",
-    "hostname": "malmo.ee.ucl.ac.uk"
+    "hostname": "compute-node"
    }
   }
  },

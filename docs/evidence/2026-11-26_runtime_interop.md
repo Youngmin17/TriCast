@@ -3,7 +3,7 @@
 [원본 ONNX 가중치 복원 검증](2026-11-26_onnx_export.md)에서 만든 Qwen3-0.6B·YOLO11n INT3와
 기존에 배포한 YOLO11n 혼합 4/8 ONNX를 입력으로 사용했다. 원본 허깅페이스 모델을 새로 받아 양자화한 것이 아니다.
 기준선은 기존 패키지(PyTorch) 또는 같은 SHA의 ONNX(ORT CPU)이며, **파일 생성, 실제 추론, 저장 비트폭, 출력 일치**는 따로 판정한다.
-검증 파일과 명령은 `runs/20261126T0244Z/`, UCL에서는 `/scratch/uceeeee/tricast/interop_20261126T0244Z/`에 둔다.
+검증 파일과 명령은 `runs/20261126T0244Z/`, 클러스터에서는 `/scratch/tricast/interop_20261126T0244Z/`에 둔다.
 
 ## 실행 경로
 
@@ -139,7 +139,7 @@ OpenVINO: 직접 변환은 CPU 컴파일러의 `ConvertWeightCompressedConv1x1To
 
 - 저장소 기준 `quantizer_develop@8e9066c02c1c12691998267507b028c87eb94d73` + 작업 트리.
   [이전 검증](2026-11-26_onnx_export.md)의 2,679개 통과는 같은 계산 코어의 과거 결과이며 이번 실행 수에 합산하지 않는다.
-- 이번 UCL 패키지/ONNX 관련 검사 **40 passed**. 최초 MKL 환경을 고정하지 않은 실행은 Hessian 대칭 검사 8개가 실패했고,
+- 이번 패키지/ONNX 관련 검사 **40 passed**. 최초 MKL 환경을 고정하지 않은 실행은 Hessian 대칭 검사 8개가 실패했고,
   프로젝트의 기존 `MKL_CBWR=COMPATIBLE`에서 그대로 재실행하여 통과했다. 허용오차·기존 테스트는 바꾸지 않았다.
 - ORT external-data 변조/명세 누락 거부, 기존 GGUF 파일 덮어쓰기·명시 동의·실제 텐서 유형 검사, NFS 임시 파일 정리를 검사했다.
   첫 F32 GGUF 변환의 NFS 정리 오류는 mmap을 먼저 닫도록 수정했다. 이미 만든 파일은 새 프로세스에서 310개 텐서와 SHA를 다시 검증했다.

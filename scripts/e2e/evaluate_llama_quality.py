@@ -1,6 +1,6 @@
 """Full WikiText-2 and Winogrande evaluation of a pinned, local Llama snapshot.
 
-Run on an isolated UCL GPU. Native and recipe runs share model bytes, tokenizer,
+Run on an isolated GPU. Native and recipe runs share model bytes, tokenizer,
 input corpus, dtype and attention implementation. No model is downloaded here.
 Run costs are recorded for reproducibility, not presented as speed benchmarks.
 """

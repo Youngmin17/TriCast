@@ -6,10 +6,10 @@ README · SPEC 의 테스트 수치가 나온 실행이다. 두 번 돌렸다: �
 
 | 항목 | 값 |
 |---|---|
-| 호스트 · GPU | UCL geneva, NVIDIA A100-SXM4-80GB (driver 595.71.05), `gpu_cap.sh` 가 GPU 0 을 배정 |
+| 호스트 · GPU | Linux cluster (geneva), NVIDIA A100-SXM4-80GB (driver 595.71.05), `gpu_cap.sh` 가 GPU 0 을 배정 |
 | 시각 | 실행 i 2026-10-09 06:06:39 UTC, 실행 i2 06:15:40 UTC |
 | 소프트웨어 | torch 2.8.0+cu128, triton 3.4.0, transformers 4.55.2 (conda env `tricast`) |
-| 원본 로그 | 클러스터 `/scratch/uceeeee/tricast/logs/audit_20261009i.log`, `audit_20261009i2.log` |
+| 원본 로그 | 클러스터 `/scratch/tricast/logs/audit_20261009i.log`, `audit_20261009i2.log` |
 
 | 단계 | 명령 | 결과 (로그 원문) |
 |---|---|---|

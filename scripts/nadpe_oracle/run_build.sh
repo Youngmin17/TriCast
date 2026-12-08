@@ -2,8 +2,8 @@
 # Build wrapper (CPU only). Usage: bash run_build.sh fp8|fp4 > log 2>&1
 # Terminal marker: ORACLE_BUILD_DONE rc=<rc> target=<target>
 # (no `set -u`: torch/conda activation helpers reference unset vars)
-WORK="${NADPE_ORACLE_WORK:-/scratch/uceeeee/tricast/nadpe_oracle}"
-PY="${NADPE_ORACLE_PY:-/scratch/uceeeee/conda_envs/tricast/bin/python}"
+WORK="${NADPE_ORACLE_WORK:-/scratch/tricast/nadpe_oracle}"
+PY="${NADPE_ORACLE_PY:-python}"
 TARGET="${1:-fp8}"
 export PYTHONNOUSERSITE=1
 # /usr/local/bin/ninja on geneva is a broken python wrapper; use the native

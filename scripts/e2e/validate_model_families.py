@@ -1,6 +1,6 @@
 """Reproducible, download-free model-family integration validation.
 
-Run on UCL, not as a substitute for the repository CPU/GPU test suites::
+Run on a GPU node, not as a substitute for the repository CPU/GPU test suites::
 
     python scripts/e2e/validate_model_families.py --suites conv,llama,qwen \
         --device cpu --backend reference --out runs/<UTC>/model_families_cpu
@@ -591,7 +591,7 @@ def main() -> int:
     if args.backend == "triton" and args.device != "cuda":
         parser.error("Triton validation requires --device cuda")
     if args.device == "cpu" and any(suite in args.suites for suite in ("resnet", "yolo")):
-        parser.error("Full vision emulation is intentionally UCL GPU-only; split CPU and GPU suites")
+        parser.error("Full vision emulation is intentionally GPU-only; split CPU and GPU suites")
     if args.threads < 1:
         parser.error("--threads must be positive")
     if args.yolo_weights is not None:

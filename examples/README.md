@@ -11,18 +11,18 @@ Bundled recipes live in `src/tricast/recipes/` and load by name through
 machine, use a CUDA-enabled PyTorch installation and install the evaluation and Triton extras:
 
 ```bash
-PY=/scratch/uceeeee/conda_envs/tricast/bin/python
+PY=python
 "$PY" -m pip install -e '.[triton,eval]'
 PYTHONNOUSERSITE=1 "$PY" examples/demo_qwen3.py --help
 ```
 
-Use a **single allocated GPU**. On UCL, the operator must launch through
+Use a **single allocated GPU**. On a shared GPU cluster, the operator must launch through
 `gpu_cap.sh run` and respect the two-GPU-per-server cap; the demo does not allocate
 GPUs or use SSH. Within that allocation, the presentation command is:
 
 ```bash
 PYTHONNOUSERSITE=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 \
-  /scratch/uceeeee/conda_envs/tricast/bin/python examples/demo_qwen3.py \
+  python examples/demo_qwen3.py \
   --quick --skip-gptq
 ```
 

@@ -13,7 +13,7 @@
 - 레시피: `runs/20261104_lowbit/recipes/l2_*.yaml` (git 밖, 손으로 씀; 등록 전 방법도 같은 필드).
   - GPTQ 계열: C4 train 128 × 2048, seed 0, 순차 보정 — 공식 `llama.py`.
   - AWQ 계열: Pile 128 × 512, seed 0, 비순차. 공식 `entry.py` 는 `mit-han-lab/pile-val-backup` validation 이고, TriCast `pile` 은 `NeelNanda/pile-10k` train 이다 (파라미터 매핑).
-- 작업: `j1` gptq_int4 · rht_gptq_int4, `j2` int3 두 개, `j3` int2 두 개, `j4` awq_int4 · awq_int3 · int8_w. 로그 `/scratch/uceeeee/tricast/logs/qz_lb_j*.log`, 결과 `/scratch/uceeeee/tricast/qz_lowbit/out/j*/`.
+- 작업: `j1` gptq_int4 · rht_gptq_int4, `j2` int3 두 개, `j3` int2 두 개, `j4` awq_int4 · awq_int3 · int8_w. 로그 `/scratch/tricast/logs/qz_lb_j*.log`, 결과 `/scratch/tricast/qz_lowbit/out/j*/`.
 - 1차 시도(트리 `7760166`, 23:03–23:11 UTC)는 C4 보정 로더 버그로 GPTQ 계열 4개가 실패했다. 로그는 `logs/try1/` 에 있다.
   - 원인: datasets 4.x 에서 설정 `en` 의 split 검증 (`ExpectedMoreSplitsError`). `2cdbd39` 에서 고쳤다.
   - 같은 시도의 dense bf16 기준선은 끝났다: **PPL 5.4737** (FP16 앵커 5.47).
@@ -110,7 +110,7 @@
 
 ### 2.1 균일 기준선 결과 (geneva A100-SXM4, 트리 `9ecd7cb`, 02:14–03:18 UTC)
 
-- 출력 `/scratch/uceeeee/tricast/qz_trackm_qwen/`: `kl_seed43_uniform.json`, `ppl_uniform/`
+- 출력 `/scratch/tricast/qz_trackm_qwen/`: `kl_seed43_uniform.json`, `ppl_uniform/`
 - 검증 KL: WikiText-2 validation 8 × 512 창, seed 43.
 - test PPL: 2048 창, `tricast run`.
 - 모든 레시피는 `defaults.mma: fp32_fma` 이고, 보정은 WikiText-2 train 128 × 2048, seed 42 다.

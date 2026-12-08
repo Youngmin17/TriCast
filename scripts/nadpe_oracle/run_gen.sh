@@ -1,10 +1,10 @@
 #!/bin/bash
 # GPU wrapper, launched through gpu_cap.sh:
-#   bash /scratch/uceeeee/bin/gpu_cap.sh run nadpe_oracle -- bash run_gen.sh gen|verify <run_dir>
+#   bash gpu_cap.sh run nadpe_oracle -- bash run_gen.sh gen|verify <run_dir>
 # Terminal marker: ORACLE_GEN_DONE rc=<rc> / ORACLE_VERIFY_DONE rc=<rc>
 # (no `set -u`)
-WORK="${NADPE_ORACLE_WORK:-/scratch/uceeeee/tricast/nadpe_oracle}"
-PY="${NADPE_ORACLE_PY:-/scratch/uceeeee/conda_envs/tricast/bin/python}"
+WORK="${NADPE_ORACLE_WORK:-/scratch/tricast/nadpe_oracle}"
+PY="${NADPE_ORACLE_PY:-python}"
 MODE="${1:-gen}"
 RUN_DIR="$2"
 MARK="ORACLE_$(echo "$MODE" | tr '[:lower:]' '[:upper:]')_DONE"

@@ -4,7 +4,7 @@
 [자율 루프 스파이크](../spikes/2026-11-03_tune_loop.md), SPEC AC22~AC27 의 GPU 근거다.
 - 모든 GPU 실행은 `gpu_cap.sh` 를 거쳤다.
 - 트리는 표에 적은 커밋의 수정 없는 클론이다 (`git_dirty: false`).
-- 원자료는 git 에 넣지 않는 `runs/20261103_tune/` 와 클러스터 `/scratch/uceeeee/tricast/` 에 있다.
+- 원자료는 git 에 넣지 않는 `runs/20261103_tune/` 와 클러스터 `/scratch/tricast/` 에 있다.
 
 | 항목 | 값 |
 |---|---|
@@ -188,7 +188,7 @@ PPL 은 공식 `lib.eval.eval_ppl` 로 잰다 (WikiText-2 test, seqlen 4096). �
 
 - 동기: 1차 게이트는 CG1 통과, CG2 실패였다. 원인 가설은 NFS 입출력이다.
 - 바꾼 것은 두 가지다.
-  - 캐시 디렉터리를 berlin 의 노드 로컬 NVMe (`/tmp/uceeeee_calib_cache`) 에 둔다. 끝나면 지운다.
+  - 캐시 디렉터리를 berlin 의 노드 로컬 NVMe (`/tmp/tricast_calib_cache`) 에 둔다. 끝나면 지운다.
   - 코드는 리뷰 수정판이다 (`44228cf` 포함 트리, `CACHE_FORMAT` 2).
 - 나머지(제안 4개, 측정 명령, S1 · S2 · S3 순서)는 1차와 같다.
 

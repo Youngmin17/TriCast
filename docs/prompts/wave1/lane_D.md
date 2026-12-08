@@ -31,7 +31,7 @@ examples/demo_qwen3.py (argparse; transformers 는 main 안에서 import 해 --h
      나란히 출력.
   5) 결과를 runs/demo_<UTC>/results.json 과 report.md (표 + env 요약) 로 저장.
   진행 로그는 단계별 1줄. 예외가 나면 그 단계만 실패로 기록하고 다음 단계로 진행.
-examples/README.md: 설치/실행법 (클러스터 env 예: /scratch/uceeeee/conda_envs/tricast/bin/python), 단계별
+examples/README.md: 설치/실행법 (클러스터 env 예: python), 단계별
   예상 소요 시간 (추정치라고 표시), 출력 파일 설명.
 docs/demo/DEMO.md: 발표용 3분 시나리오 (각 단계에서 무엇을 보여주고 어떤 메시지를 전달하는지) + 표 읽는 법.
   수치는 아직 없다 — "실측 후 채움" 으로 표시하고 절대 지어내지 말 것.

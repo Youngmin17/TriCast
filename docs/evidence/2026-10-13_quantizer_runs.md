@@ -3,12 +3,12 @@
 [문제 정의서 v2.0](../PROBLEM.md) §3-5, [스펙 v2.0](../SPEC.md) §5 · §7 · §10, [스파이크](../spikes/2026-10-13_layer_sqnr_proxy.md)와
 Quantizer 화면의 기록된 결과(`app/web/demo/quantizer/presets.json`, `app/web/demo/layers/`)가 나온 실행이다. 모든 GPU 실행은 TriCast
 `ab489f1` 의 수정 없는 클론(`git_dirty: false`)에서 돌았고, 원본 JSON 은 git 에 넣지 않는 `runs/20261013_quantizer_w{1,2,3}/` 와
-클러스터 `/scratch/uceeeee/tricast/qz_w1` 에 있다.
+클러스터 `/scratch/tricast/qz_w1` 에 있다.
 
 | 항목 | 값 |
 |---|---|
 | 모델 | `Qwen/Qwen3-0.6B` @ `c1899de289a04d12100db370d81485cdf75e47ca` |
-| 코드 | TriCast `ab489f17cdc01cbaa8074613ca30c89204ca6a9e` (클러스터 트리 `/scratch/uceeeee/tricast/qz_ab489f1`) |
+| 코드 | TriCast `ab489f17cdc01cbaa8074613ca30c89204ca6a9e` (클러스터 트리 `/scratch/tricast/qz_ab489f1`) |
 | 소프트웨어 | torch 2.8.0+cu128 · transformers 4.55.2 · lm_eval 0.4.13 · CUDA 12.8 (conda env `tricast`) |
 | GPU 배정 | 모든 실행이 `gpu_cap.sh` 경유 |
 | PPL 데이터 | WikiText-2 test 전체, 146 × 2048 창, 298,862 토큰, 지문 `a46124b21ac53738` |
@@ -93,14 +93,14 @@ YOLO11n (체크포인트 sha256 `0ebbc80d4a76…`), 안전 시나리오 사진 1
   가중치만 바꾸고 ultralytics 로 그대로 검출 — 사람 수(짝짓지 않은 개수) 원본 23 · INT8 24 · MXFP4 **1**. TriCast 결과와 같은 방향이다.
   원본 수 22 ↔ 23 의 차이는 두 경로의 전처리 · 후처리 차이다.
 - 원자료: `runs/20261013_quantizer_w4_photo/` (`results.json` sha256 `a70d1766c81b…`, `results_set2.json` `30f51277c370…`,
-  `independent.json` `16d8848b09d9…`, 그림 `fig/photo_c03_int8_mxfp4.png`), 클러스터 `/scratch/uceeeee/tricast/qz_w4`.
+  `independent.json` `16d8848b09d9…`, 그림 `fig/photo_c03_int8_mxfp4.png`), 클러스터 `/scratch/tricast/qz_w4`.
 - 읽을 때: RTN(그냥 반올림) 4비트이고 GPTQ · AWQ 같은 보정 방법은 Conv2d 에 쓰지 않았다 (TriCast 의 Conv2d 는 RTN · 동적
   양자화만 지원). "4비트로 줄이면 반드시 이렇게 된다"가 아니라 "아무 방법 없이 4비트로 줄이면 이렇게 될 수 있다"의 예시다.
 
 ## W5 — Auto-tune v1 스파이크 (2026-10-13 14:20~16:27 UTC)
 
 판정 규칙: [스파이크](../spikes/2026-10-13_autotune_mckp.md) 1~4절 (커밋 `6893e32`) · 보충 2 와 분석 스크립트 (커밋 `ae8bf10`,
-measure 결과가 생기기 전). 코드: TriCast `73f7893` 의 수정 없는 클론 `/scratch/uceeeee/tricast/qz_at_73f7893`. 로컬 사본:
+measure 결과가 생기기 전). 코드: TriCast `73f7893` 의 수정 없는 클론 `/scratch/tricast/qz_at_73f7893`. 로컬 사본:
 `runs/20261014_autotune/{a100,v100}/` (git 밖).
 
 | 실행 | 호스트 · GPU | 결과 | 원자료 (sha256) |
@@ -157,6 +157,6 @@ measure 결과가 생기기 전). 코드: TriCast `73f7893` 의 수정 없는 �
   `qd_nvfp4` 와 비교한다.
 - **결정론**: CLI 는 `torch.use_deterministic_algorithms(True)` 를 부르지 않는다. 같은 트리의 원본 PPL 이 과거 기록과 같아 기준선은
   흔들리지 않았지만, 레시피 실행의 반복 측정은 하지 않았다.
-- **W3 슬롯 B 의 로컬 로그 사본** (`runs/20261013_quantizer_w3/qz_w3_B.log` · `qz_w3_lmeval_B.log`)은 실행 도중에 복사한 것이라 DONE 마커가 없다. 완료는 각 JSON 의 `status: complete` 와 `summary.md` 로 판정했다 (클러스터 원본 로그는 `/scratch/uceeeee/tricast/logs/`).
+- **W3 슬롯 B 의 로컬 로그 사본** (`runs/20261013_quantizer_w3/qz_w3_B.log` · `qz_w3_lmeval_B.log`)은 실행 도중에 복사한 것이라 DONE 마커가 없다. 완료는 각 JSON 의 `status: complete` 와 `summary.md` 로 판정했다 (클러스터 원본 로그는 `/scratch/tricast/logs/`).
 - **크기 · 속도**: 이 실행들은 fake-quant 라 압축된 가중치를 저장하지도, 저정밀 커널로 돌리지도 않는다. 크기는 형식 정의로 계산한
   값이고 속도 이득은 재지 않았다.

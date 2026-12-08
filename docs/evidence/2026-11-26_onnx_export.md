@@ -9,7 +9,7 @@
 
 - Git 기준: `quantizer_develop`, `8e9066c02c1c12691998267507b028c87eb94d73` + 작업 트리.
   코드 해시·명령·로그: 로컬 `runs/20261126T0142Z/export/`;
-  UCL `/scratch/uceeeee/tricast/onnx_20261126T0142Z/`. CPU 전용, 예약은 `cpu_cap.sh`.
+  클러스터 `/scratch/tricast/onnx_20261126T0142Z/`. CPU 전용, 예약은 `cpu_cap.sh`.
 - Python 3.12.14, PyTorch 2.8.0, transformers 4.55.2, ONNX 1.19.1.
   표준 그래프·검출기 대조에 ORT 1.23.2도 사용했다. 1.23.2 CPU는 2비트 MatMulNBits를 실행하지 못해
   범용 exporter의 ONNX extra는 1.25.1 이상으로 지정했다. 설치는 기존 공용 환경 밖에서 했다.

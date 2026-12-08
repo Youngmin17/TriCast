@@ -1,6 +1,6 @@
 """Exact attention arithmetic and HF eager integration validation (no downloads).
 
-Run on UCL with HF Transformers 4.55.2. Outputs verify explicit QK/PV matrix
+Run on a GPU node with HF Transformers 4.55.2. Outputs verify explicit QK/PV matrix
 semantics and random tiny Llama/Qwen3 integration, not pretrained model quality::
 
     python scripts/e2e/validate_attention.py --device cpu --backend reference --out runs/<UTC>/attn_cpu

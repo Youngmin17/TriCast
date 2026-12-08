@@ -1,6 +1,6 @@
 """Full, paired pretrained vision quality evaluation on explicitly local assets.
 
-No model/dataset downloads. Run on an isolated UCL sm_80+ GPU. ResNet18 uses
+No model/dataset downloads. Run on an isolated sm_80+ GPU. ResNet18 uses
 TorchVision ImageNet-1k V1 preprocessing and WNID-organized validation labels.
 YOLO11n uses the pinned Ultralytics 8.3.221 raw PyTorch model, validation image
 preprocessing/NMS and the official COCO bbox evaluator. Never call .val() or
@@ -624,7 +624,7 @@ def main() -> int:
                     "checkpoint is not the torchvision ImageNet V1 artifact")
         env["actual_checkpoint_sha256"] = actual_hash
         require(torch.cuda.is_available() and torch.cuda.device_count() == 1,
-                "isolate exactly one UCL GPU using CUDA_VISIBLE_DEVICES")
+                "isolate exactly one GPU using CUDA_VISIBLE_DEVICES")
         require(torch.cuda.get_device_capability()[0] >= 8, "Triton quality execution needs sm_80+")
         require(tuple(int(part) for part in version("triton").split(".")[:2]) >= (3, 4),
                 "TriCast Triton IEEE helper requires Triton>=3.4")

@@ -61,7 +61,7 @@ H100 NVL, vLLM 0.21.0, eager, TP=1, batch 1, 고정 KV 384 MiB. 지연은 3회 �
 
 ## 지금 생성해 보기
 
-저장소 루트에서, UCL 검증과 같은 vLLM 0.21.0 CUDA 환경 또는 llama.cpp 설치를 사용한다. 아래 파일은 로컬 `runs`에 있고 Git/HF에 게시하지 않았다. GGUF 파일만 넘기는 llama.cpp와 달리 vLLM GGUF 예시에는 원본 tokenizer/config 디렉터리도 필요하다.
+저장소 루트에서, GPU 클러스터 검증과 같은 vLLM 0.21.0 CUDA 환경 또는 llama.cpp 설치를 사용한다. 아래 파일은 로컬 `runs`에 있고 Git/HF에 게시하지 않았다. GGUF 파일만 넘기는 llama.cpp와 달리 vLLM GGUF 예시에는 원본 tokenizer/config 디렉터리도 필요하다.
 
 ```bash
 RUN=runs/20261126T034137Z
@@ -99,7 +99,7 @@ python -m tricast.pack run --package "$PACK" --device cuda --mode tiled --tile-r
   --prompt 'A triangle has' --max-new-tokens 16
 ```
 
-`wiki-window.npz`의 `input_ids`는 정수 [1,S], `wiki.npy`는 같은 tokenizer의 1차원 정수 배열이다. 토큰 ID를 서로 다른 모델에 돌려 쓰지 않는다. 실험별 실제 실행 명령은 `runs/20261126T034137Z/`의 `*.sh`, 원시 로그·PPL·프로파일은 같은 폴더 `records/`와 UCL `/scratch/uceeeee/tricast/packed_20261126T034137Z/` 참조. 측정 전에 정한 seed는 42다.
+`wiki-window.npz`의 `input_ids`는 정수 [1,S], `wiki.npy`는 같은 tokenizer의 1차원 정수 배열이다. 토큰 ID를 서로 다른 모델에 돌려 쓰지 않는다. 실험별 실제 실행 명령은 `runs/20261126T034137Z/`의 `*.sh`, 원시 로그·PPL·프로파일은 같은 폴더 `records/`와 클러스터 `/scratch/tricast/packed_20261126T034137Z/` 참조. 측정 전에 정한 seed는 42다.
 
 ## 배포 범위와 후속 순서
 
@@ -110,7 +110,7 @@ python -m tricast.pack run --package "$PACK" --device cuda --mode tiled --tile-r
 
 ## 배포 파일 식별
 
-TriCast GitHub 기준 `8e9066c02c1c12691998267507b028c87eb94d73` 위의 미커밋 작업 트리다. 아래는 UCL에서 실행한 파일과 로컬 배포 파일을 대조한 값이다. HF·TriCast 행은 디렉터리 전체가 아니라 가중치 파일 크기다.
+TriCast GitHub 기준 `8e9066c02c1c12691998267507b028c87eb94d73` 위의 미커밋 작업 트리다. 아래는 클러스터에서 실행한 파일과 로컬 배포 파일을 대조한 값이다. HF·TriCast 행은 디렉터리 전체가 아니라 가중치 파일 크기다.
 
 | 파일 | B | SHA-256 |
 |---|---:|---|
@@ -123,7 +123,7 @@ TriCast GitHub 기준 `8e9066c02c1c12691998267507b028c87eb94d73` 위의 미커�
 
 ## 회귀·재현 근거
 
-- UCL CPU 전체 `python -m pytest -q`: **2,679 passed, 899 skipped**. 대부분 GPU 전용 테스트이며 GPU 실행 결과와 분리한다.
-- UCL 앱 전체: **590 passed, 2 skipped**. Optuna가 설치된 환경에서 해당 파일을 포함한 다섯 파일을 다시 실행해 **26 passed**. 겹치는 테스트가 있어 합산하지 않는다.
+- Linux CPU 전체 `python -m pytest -q`: **2,679 passed, 899 skipped**. 대부분 GPU 전용 테스트이며 GPU 실행 결과와 분리한다.
+- Linux 앱 전체: **590 passed, 2 skipped**. Optuna가 설치된 환경에서 해당 파일을 포함한 다섯 파일을 다시 실행해 **26 passed**. 겹치는 테스트가 있어 합산하지 않는다.
 - 기존 GPU 회귀 `python -m pytest tests/gpu -q -rs`: H200(berlin GPU 2), A100(geneva GPU 1), V100(london GPU 0) 각각 **896 passed, 1 skipped**. 공통 skip은 명시적 `TRICAST_MMA_PERF` opt-in 성능 시험이다.
 - 측정·스크립트·모델 식별은 `runs/20261126T034137Z/{env.json,result.json,artifact_manifest.json}`; 실행 마커·trace·혼합 타일의 독립 프로세스 계측은 `records/`에 있다. 소스의 Ruff 검사와 Git 공백 검사도 통과했다. 커널 ISA나 서비스 부하에서의 성능 향상은 주장하지 않는다.

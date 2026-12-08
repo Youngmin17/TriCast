@@ -429,7 +429,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 - `tests/test_cli.py` passes `--device cpu`: its fake model loader ignores the device, so three CLI
   tests failed on any machine with a visible GPU (reproduced at 3820b5b on an A100).
 - Named-task dataset fingerprint capture for lm-eval 0.4.13's `TaskManager.load` API. Five CPU
-  provenance checks and the full UCL CPU suite passed (2,337 tests, one CUDA-only skip). Numerical
+  provenance checks and the full Linux CPU suite passed (2,337 tests, one CUDA-only skip). Numerical
   and model execution are unchanged. Existing quality records retain their original source and
   empty fingerprints; a separately labeled after-run cache audit is not historical in-memory capture.
 - Reference arithmetic on CUDA tensors: powers of two are built from their fp64 bit pattern instead of

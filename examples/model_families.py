@@ -53,7 +53,7 @@ def main() -> None:
     if args.backend == "triton" and args.device != "cuda":
         parser.error("--backend triton requires --device cuda")
     if args.family in ("resnet", "yolo") and args.device == "cpu":
-        parser.error("Full vision emulation is expensive: use an isolated UCL GPU")
+        parser.error("Full vision emulation is expensive: use an isolated GPU")
     if args.model_id and args.family not in ("llama", "qwen"):
         parser.error("--model-id is for Llama/Qwen; use --weights for YOLO")
     if args.model_id and not args.revision:

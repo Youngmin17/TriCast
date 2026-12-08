@@ -29,7 +29,7 @@ packed_weight_inference:
 backends:
   reference:
     status: verified
-    evidence: "pytest --ignore=tests/gpu: Linux x86_64 torch 2.8.0 (UCL cluster) 2337 passed at 82db449, after
+    evidence: "pytest --ignore=tests/gpu: Linux x86_64 torch 2.8.0 (Linux GPU cluster) 2337 passed at 82db449, after
       six tests that compared native CPU results bit for bit (BLAS/SDPA rounding by shape) got tolerances
       for those native parts only (9a2680b); macOS arm64 torch 2.11: the affected test files (483 tests)
       passed at 82db449, the full suite at an earlier commit. On CUDA tensors the reference equals the CPU
@@ -267,7 +267,7 @@ integration:
         five CPU checks including the old missing-capture negative control. Metadata only, not model quality"
       src_sha256: 1de6f8584e2ffdda5fdbb0490c0e8a28efbe8f1feea910bb76bebc7f3bcf386a
       harness_sha256: cfab04623322e0fe4e4fcf99b76d85d5091fb9739c61f5d006eb04770aeb2fda
-      evidence: "UCL Berlin metadata_provenance_h200_final and metadata_provenance_a100_final each
+      evidence: "Linux H200 metadata_provenance_h200_final and metadata_provenance_a100_final each
         passed five checks; full Winogrande validation cache audits (1267 rows, fingerprint
         5b125086384c0403) link read-only to the older H200/A100 runs. Their raw
         fingerprints remain empty and source remains 2bdfa31c; this is after-run cache evidence,
@@ -299,7 +299,7 @@ integration:
       harness_sha256: 9e30ab6ad0e7851061d219990c4f425ce8bbfb01d6912cebe92f4a158980cad7
       triton_devices: [H200, A100]
       reference_cuda_devices: [V100]
-      remote_result_root: /scratch/uceeeee/tricast/quality_20261005/results
+      remote_result_root: /scratch/tricast/quality_20261005/results
       run_directories: [berlin_attention_final, geneva_attention_final, cork_attention_final]
   error_report: {status: implemented, metrics: [mse, sqnr_db, max_abs_error, relative_frobenius, cosine, logits_kl, top1_agreement,
                  mma_ulp], note: "mma_ulp = layer GEMM vs fp64 MMA on identical operands, in ULPs of the out_format

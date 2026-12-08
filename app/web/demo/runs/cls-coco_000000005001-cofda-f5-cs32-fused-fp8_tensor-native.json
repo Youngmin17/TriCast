@@ -29,7 +29,7 @@
  },
  "env": {
   "utc": "2026-10-07T09:59:46.435009+00:00",
-  "hostname": "geneva.ee.ucl.ac.uk",
+  "hostname": "compute-node",
   "git_sha": "625d5090b7b601fd05fd252fd96de6b439582d8d",
   "git_dirty": false,
   "src_sha256": null,
@@ -53,7 +53,7 @@
    "CUDA_VISIBLE_DEVICES": "0",
    "PYTHONNOUSERSITE": "1",
    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
-   "CONDA_DEFAULT_ENV": "/scratch/uceeeee/conda_envs/tricast"
+   "CONDA_DEFAULT_ENV": "/scratch/tricast/conda_envs/tricast"
   },
   "app": "tricast-studio",
   "app_sha256": "55fc8ad1b38174de2d9e608c38070960d2c3682f00698e430a84e2a29bd92425",
@@ -69,7 +69,7 @@
   "baseline_recipe_sha256": null,
   "model_revision": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
   "checkpoint": {
-   "path": "/scratch/uceeeee/tricast/quality_20261005/checkpoints/resnet18-f37072fd.pth",
+   "path": "/scratch/tricast/tricast/quality_20261005/checkpoints/resnet18-f37072fd.pth",
    "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
   },
   "dtype": "float32",

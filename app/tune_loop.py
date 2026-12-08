@@ -9,7 +9,7 @@ weight of the B200 GEMMs with BF16 = 1, and "drop_unrated": true when the table 
     {"session": "runs/<s>", "table": "runs/<t>/table.json", "budget_bits": "9/2",
      "ledger": "runs/ledger.jsonl", "gpu": "NVIDIA H200 NVL",
      "llm": {"model": null, "max_budget_usd": 2, "timeout_s": 900},
-     "remote": {"jump": "ucl-jump", "host": "ucl-geneva-a100", "session": "/scratch/.../<s>",
+     "remote": {"jump": "cluster-jump", "host": "gpu-a100", "session": "/scratch/.../<s>",
                 "tree": "/scratch/.../qz_<sha>", "logs": "/scratch/.../logs", "label": "tune_<s>"}}
 
 A round:
@@ -972,7 +972,7 @@ def measure_remote(config: dict[str, Any], root: Path, round_number: int, names:
         raise LoopError(f"sync failed: {done.stderr[-300:]!r}")
     # the job itself stops at wait_s, so a loop that gives up leaves no GPU claim behind
     job = (f"S={target_dir} T={shlex.quote(remote['tree'])} R={round_number} nohup bash "
-           f"{shlex.quote(remote.get('gpu_cap', '/scratch/uceeeee/bin/gpu_cap.sh'))} run {label} -- "
+           f"{shlex.quote(remote.get('gpu_cap', 'gpu_cap.sh'))} run {label} -- "
            f"timeout -k 60 {wait_s} bash {target_dir}/run_round.sh > {log} 2>&1 < /dev/null &")
     # gpu_cap prints "[gpu_cap] <host> ..." when it admits the job and "DENY host=..." when it refuses it
     launch = f"setsid bash -c {shlex.quote(job)}; sleep 5; grep -m1 -E 'gpu_cap|DENY' {log} || true"

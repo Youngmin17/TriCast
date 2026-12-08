@@ -53,9 +53,9 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMA = "tricast.vision_tune/1"
 TABLE_SCHEMA = "tricast.vision_tune.table/1"
-CHECKPOINT = Path("/scratch/uceeeee/tricast/quality_20261005/checkpoints/yolo11n.pt")
+CHECKPOINT = Path("/scratch/tricast/quality_20261005/checkpoints/yolo11n.pt")
 CHECKPOINT_SHA256 = "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1"
-COCO = Path("/scratch/uceeeee/tricast/quality_20261005/data/coco2017")
+COCO = Path("/scratch/tricast/quality_20261005/data/coco2017")
 ULTRALYTICS = "8.3.221"
 IMGSZ = 640
 SEED = 42

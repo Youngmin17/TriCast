@@ -271,7 +271,7 @@ python evals/run_tune_evals.py --table evals/fixtures/tune_inputs/table.json \
 - Triton 커널 = 정확 레퍼런스 (fp64 · int64 · Fraction) 비트 일치 — GPU 스위트 896 passed (H200)
 - 실제 칩 대조: H200 WGMMA **141건 중 140건 일치**, 1건(FP32-C 직접 입력) 불일치 — native 비트 일치는 미검증
 - 프리셋 8종 모두 출처(`provenance`) 보유. 실제 칩 확인은 Hopper 일부뿐이며 나머지는 출처 기반
-- 전체 재실행 (2026-10-09, geneva A100): lint 통과 · CPU 2,274 passed (2 skipped) · GPU 스위트 + 골든 945 passed (1 skipped) · 앱 161 passed — [실행 기록](docs/evidence/2026-10-09_full_check.md)
+- 전체 재실행 (2026-10-09, A100): lint 통과 · CPU 2,274 passed (2 skipped) · GPU 스위트 + 골든 945 passed (1 skipped) · 앱 161 passed — [실행 기록](docs/evidence/2026-10-09_full_check.md)
 - 슬라이드 6 의 코드 줄 수: Tri-Cast 레시피 `fp8_f7_lowacc.yaml` 18줄 vs NADPE 공개 FP8 경로 1,316줄 ([`scripts/bench/count_code_lines.py`](scripts/bench/count_code_lines.py), 감소율 98.6%). 슬라이드 4 의 "로그 9·10" 은 현재 [인터뷰 기록](docs/research/interviews.md)의 로그 01·02.
 
 ## 참고 자료

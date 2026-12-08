@@ -7,9 +7,9 @@ the median (rule and all scores in ``demo_scores.json``), then sweeps designs on
 reuses those images. Runs are written as they finish and ``--resume`` keeps finished ones. The last line
 is the terminal marker ``DEMO_BUNDLE_DONE runs=<n> failed=<k>``.
 
-UCL cluster (NFS paths, see the ``--help`` defaults): run with the tricast conda env, PYTHONPATH holding the
-repository, ``src/`` and /scratch/uceeeee/tricast/validation_20261005/deps (ultralytics, torchvision), and
-``HF_HOME=/scratch/uceeeee/.cache/huggingface``.
+GPU cluster (NFS paths, see the ``--help`` defaults): run with the tricast conda env, PYTHONPATH holding the
+repository, ``src/`` and /scratch/tricast/validation_20261005/deps (ultralytics, torchvision), and
+``HF_HOME=~/.cache/huggingface``.
 """
 
 from __future__ import annotations
@@ -45,7 +45,7 @@ from .metrics import detection_score, pick_examples
 from .runners import common, llm, vision
 
 REPO = Path(__file__).resolve().parents[1]
-CLUSTER = Path("/scratch/uceeeee/tricast/quality_20261005")
+CLUSTER = Path("/scratch/tricast/quality_20261005")
 MAX_NEW_TOKENS = 48
 FORMAT = "fp8_tensor"
 LICENSES = (4, 5, 7, 8)

@@ -5,9 +5,9 @@ README 명령 그대로 설치해 게이트를 다시 돌린 기록이다. 코�
 
 ## 1. 만든 방법
 
-- **기준 버전:** `Makefile`의 `install-cpu` — UCL CPU 전체 테스트가 통과한 torch 2.8.0 · transformers 4.55.2 · lm_eval 0.4.13 ·
+- **기준 버전:** `Makefile`의 `install-cpu` — Linux CPU 전체 테스트가 통과한 torch 2.8.0 · transformers 4.55.2 · lm_eval 0.4.13 ·
   datasets 4.8.5 · ruff 0.16.9.
-- **생성:** UCL bath (Xeon Gold 6126, AVX-512), Python 3.11.15, pip 24.0, 깨끗한 트리 `e04e29e`. 빈 가상 환경에 CPU용 torch 2.8.0과
+- **생성:** Linux cluster (bath) (Xeon Gold 6126, AVX-512), Python 3.11.15, pip 24.0, 깨끗한 트리 `e04e29e`. 빈 가상 환경에 CPU용 torch 2.8.0과
   `.[eval,dev,app,onnx]`를 위 버전으로 설치하고 `pip freeze --exclude-editable`로 102개를 적었다 (torch의 `+cpu` 표기만 뺐다).
   여기에 HQQ 어댑터가 고정한 `hqq==0.2.8.post1`(`src/tricast/weight_quant/hqq.py`의 `HQQ_VERSION`)과 그 의존성
   einops 0.8.2 · termcolor 3.3.0을 같은 방식으로 설치해 확인한 버전으로 더했다. 모두 105개, SHA-256 `d831e73e…8a60`.
@@ -66,7 +66,7 @@ hqq 없이, 스레드 3으로 돌린 첫 CPU 전체 실행은 두 Python 버전 
 
 ## 4. 재현
 
-스크립트와 로그: 로컬 `runs/20261127T0243Z_constraints/` (git 제외), 클러스터 `/scratch/uceeeee/tricast/lock_20261127T0243Z/`.
+스크립트와 로그: 로컬 `runs/20261127T0243Z_constraints/` (git 제외), 클러스터 `/scratch/tricast/lock_20261127T0243Z/`.
 
 ```bash
 # 생성 (Python 3.11, 빈 가상 환경)

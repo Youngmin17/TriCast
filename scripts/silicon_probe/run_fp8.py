@@ -1,6 +1,6 @@
 """Compare one Hopper FP8 instruction sequence to TriCast without hiding mismatches.
 
-Requires an isolated UCL H100/H200, nvcc and cuobjdump. This is a numerical
+Requires an isolated H100/H200, nvcc and cuobjdump. This is a numerical
 silicon probe, not a GEMM throughput benchmark or a test of other chips.
 """
 

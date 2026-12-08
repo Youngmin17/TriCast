@@ -22,6 +22,9 @@
 
 ## TriCast 한눈에
 
+<p align="center"><img src="assets/readme/tune-demo.gif" alt="TriCast Auto-tune 6단계 실제 화면 데모: 모델 불러오기 → 크기 20% AI 추천(PPL 26.51) → 직접 편집 → 평가 비교 → 추천 복원 → 결과물 내보내기" width="100%"></p>
+<p align="center"><sub>실제 <code>tune.html</code> 6단계 리허설 화면 (브라우저 정확 배낭 계산 · 서버 레시피 YAML 생성 및 SHA-256 대조 실시간 실행, PPL은 A100 사전 측정 기록).</sub></p>
+
 **v2.0 — Quantizer.** 레이어마다 양자화 방법(GPTQ · AWQ · SmoothQuant · MXFP4/8 · NVFP4 · NVINT4 · INT8 · BFP)을
 웹 격자에서 클릭하거나 YAML 로 적으면, TriCast 가 레시피 한 장으로 모델에 적용하고 레이어별 오차(MSE · SQNR · 코사인)와
 모델 품질(PPL · lm-eval 과제별)을 실행 환경 기록(git SHA · 모델 revision · 레시피 해시)과 함께 돌려준다.
@@ -32,9 +35,66 @@
 실존 · 수치 근거)를 통과한 제안만 GPU 로 측정한다. 요청은 문장으로도 받는다 ("Qwen3-0.6B 를 3.2비트 안에서, 첫 블록은
 BF16 으로"). 저비트 방법 16종(GPTQ · RHT+GPTQ · AWQ(+clip) · HQQ 2–4비트 · NF4 · INT8)을 층마다 섞는다.
 
+**Target-aware Auto-tune — 저비트 전용 추론 커널 연동.** 임의 혼합 포맷에 커널을 매번 새로 짜지 않고, 배포 타깃 런타임(llama.cpp · vLLM · ONNX Runtime · OpenVINO · TensorRT)이 **실제로 저비트 커널로 실행하는 후보만** `app.packed_targets` → `app.autotune solve --target`에 넣어 층별 혼합 배정을 구한다 (GGUF 혼합 배정 PoC 및 vLLM Machete · Marlin · GGML MMQ/MMVQ 실측 완료 — 아래 [Target-aware Auto-tune과 압축 추론](#target-aware-auto-tune과-압축-추론)).
+
 칩(NPU·GPU 세대)의 수 형식 · 반올림 · MMA 누산 규칙은 같은 레시피의 선택 축이다 — TriCast 가 그 산술을 GPU 의 CUDA
 core 에서 **비트 단위로 똑같이** 에뮬레이트한다. 누산 모델(CoFDA · GDFS)은 NADPE 논문(MICRO'26)의 정의를 따르고,
 레퍼런스는 그 독립 구현의 골든 벡터와 대조한다. 위 슬라이드는 v2(Quantizer · Auto-tune) 발표 자료다 (v7 덱, 6장은 Quantizer 화면 녹화).
+
+## 전체 소프트웨어 구조
+
+TriCast 는 **4개 핵심 계층 + Target-aware 배포 경로 + LLMOps/보안 검증 루프**로 나뉜다. 어느 진입점(웹 · CLI · Python · 자연어)에서 시작해도 결과물은 SHA-256 으로 고정된 레시피 또는 검증된 타깃 계획이며, 모든 측정값은 실행 환경(`env`)과 함께 기록된다 (상세 불변식 · 테스트 매핑: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)).
+
+```mermaid
+flowchart TB
+    subgraph L1["1. 인터페이스 층 (app/web · app/server.py · src/tricast/cli.py)"]
+      UI["웹 UI: tune.html(5단계 통합) · quantizer.html · layers.html"]
+      CLI["CLI(tricast) · Python API · Claude Code 연동"]
+      SRV["FastAPI 서버 (demo / live · replay) + logs/trace.jsonl 운영 추적"]
+    end
+
+    subgraph L2["2. 레시피 · 검증 경계 층 (app/quantizer_recipe.py · src/tricast/recipe.py)"]
+      RCP["레시피 YAML 1장 (브라우저 JS ↔ Python 바이트 동일) · SHA-256"]
+      CHK["AC24/AC28 코드 검사 · JSON 스키마 · 위협 방어(T1–T4)"]
+    end
+
+    subgraph L3["3. 양자화 · 칩 산술 엔진 층 (src/tricast/)"]
+      REF["정확 레퍼런스 (reference/: fp64 · int64 · Fraction 정본)"]
+      KER["Triton 커널 (kernels/: CoFDA · GDFS 비트 정확 에뮬레이션)"]
+      ALG["16종 양자화 · 보정 · 패치(nn/) · 평가(PPL · lm-eval · layer_report)"]
+      REF -.->|"비트 단위 일치"| KER
+    end
+
+    subgraph L4["4. Auto-tune · 근거 · LLMOps 층 (app/ · evals/)"]
+      MCKP["정확 배낭 최적화 (app/autotune.py: MCKP · 브라우저 Worker = Python)"]
+      RAG["근거 원장 (app/ledger.py) + BM25 RAG (src/tricast/rag.py)"]
+      AGT["격리 Claude 제안자 (app/tune_loop.py: 도구 없음 · 스키마 강제)"]
+      EVL["정량 평가 러너 (evals/run_tune_evals.py · 36건 · 기준점/R1 · ASR)"]
+      RAG --> AGT --> CHK
+    end
+
+    subgraph L5["5. Target-aware 배포 · 저비트 추론 커널 층"]
+      TGT["Target-aware Auto-tune (app/packed_targets.py → solve --target)"]
+      PKG["실제 저비트 산출물: GGUF · HF CT W4 · ONNX · safetensors(--mode tiled)"]
+      RT["저비트 커널 실행: vLLM(Machete·Marlin·MMQ) · llama.cpp(MUL_MAT) · ORT/OpenVINO/TRT"]
+      TGT --> PKG --> RT
+    end
+
+    UI & CLI --> SRV --> CHK --> RCP
+    RCP --> ALG --> RAG
+    RAG --> MCKP --> RCP
+    CHK --> EVL
+    ALG --> TGT
+    RCP --> PKG
+```
+
+| 계층 | 핵심 모듈 | 역할과 설계 불변식 |
+|---|---|---|
+| **1. 인터페이스 & 운영 추적** | `app/web/tune.html`, `app/server.py`, `src/tricast/cli.py`, `logs/trace.jsonl` | GPU 없이도 `--demo`로 전체 흐름을 탐색하고, 모든 API 요청을 원문/비밀값 없이 `logs/trace.jsonl`에 기록 |
+| **2. 레시피 & 보안 경계** | `app/quantizer_recipe.py` ↔ `app/web/js/quantizer.js`, `src/tricast/recipe.py`, `app/tune_request.py` | 브라우저와 Python이 바이트 동일한 YAML 생성(코드 수정 0회). 자연어 요청·RAG 문서·LLM 응답은 코드 검사(`check`)를 거쳐야만 실행 |
+| **3. 엔진 (칩 산술 & 양자화)** | `src/tricast/reference/`, `kernels/`, `weight_quant/`, `nn/`, `eval/` | Triton 커널 = 레퍼런스 = NADPE 골든 벡터(1,716건) 비트 일치. 모든 측정값에 `env`(git SHA · 모델 revision · 데이터 지문 · 레시피 해시) 부착 |
+| **4. Auto-tune & LLMOps** | `app/autotune.py`, `app/ledger.py`, `app/tune_agent.py`, `app/tune_loop.py`, `evals/` | 층별 KL 표 기반 정확 DP(MCKP)로 층별 배정 후, RAG 인용 기반 AI가 세부 설정 제안(AC24 통과분만 GPU 측정). 실패 추적 → 평가 편입 → 기준점 3회 → 개선 회차(`history.csv`)로 품질 관리 |
+| **5. Target-aware 배포** | `app/packed_targets.py`, `src/tricast/pack.py`, `src/tricast/onnx_export.py`, `scripts/quantizer/{gguf_apply_plan,hf_packed_export,yolo_tune}.py` | 런타임별 지원 저비트 커널 후보만으로 혼합 배정(GGUF PoC)하거나 표준 W4/ONNX/타일 패키지로 내보내 비트 일치·품질 검증 |
 
 ## 설치와 빠른 시작
 
@@ -345,22 +405,55 @@ python scripts/quantizer/tensorrt_export.py --model yolo --onnx W3/onnx_int3in4/
 밀집 체크포인트와 llama.cpp용 GGUF는 **별도의 명시적 변환**이다. 런타임·모델별로
 성공 범위가 다르다. [실제 파일, 변환 명령, 정확도와 실패 사례](docs/evidence/2026-11-26_runtime_interop.md).
 
-### 압축 가중치를 유지한 채 추론하기
+### Target-aware Auto-tune과 압축 추론
 
-작은 파일을 만드는 것과 추론기가 작은 가중치를 실제로 읽는 것은 다른 조건이다. 아래는
-Qwen3-0.6B, Llama-3.2-1B, YOLO11n을 대상으로 한 경로다. 링크한 기록은 파일 크기, 상주 바이트,
-실행 연산과 전체 모델 품질을 분리한다. 활성값·KV까지 전부 4비트라는 뜻은 아니다.
+작은 파일을 만드는 것과 추론기가 저비트 전용 커널로 압축 가중치를 실제로 실행하는 것은 다른 조건이다. 임의의 2·3·4비트·NF4 혼합 패키지를 FP로 풀었다가 표준 W4 포맷으로 **재양자화**하면 품질이 크게 떨어지므로(Qwen3-0.6B PPL `26.46 → 53.30`), TriCast 는 배포 단계에서 **Target-aware Auto-tune**을 주력 경로로 채택한다: 배포 타깃 런타임의 stock 저비트 커널이 실제로 소비하는 포맷만 후보로 측정해 층별 혼합 배정을 구한다.
+
+```mermaid
+flowchart LR
+    M["원본 모델 (HF / F32 GGUF)"] --> C["타깃 네이티브 후보 측정<br/>python -m app.packed_targets<br/>(실물 GGUF Q4_K_M · Q8_0 등<br/>층별 payload 바이트 · 상대 SSE)"]
+    C --> S["Target-aware 정확 배낭<br/>app.autotune solve --target<br/>(예산 bpw 안 최적 조합)"]
+    S --> A["무손실 조립 · SHA 검증<br/>gguf_apply_plan.py /<br/>hf_packed_export.py"]
+    A --> K["실제 저비트 커널 발화<br/>llama.cpp MUL_MAT ·<br/>vLLM GGML MMQ / Machete · Marlin"]
+```
+
+**Target-aware Auto-tune (GGUF PoC) 실행 예:**
+
+```bash
+# 1. 원본 F32 GGUF 와 타깃 후보(Q4_K_M, Q8_0 등)에서 층별 실측 크기 · 오차 표 생성
+python -m app.packed_targets --reference deploy/template-f32.gguf \
+    --candidate deploy/q4km.gguf deploy/q8.gguf --out deploy/gguf_table.json
+# 2. 타깃 커널 후보만으로 목표 비트 예산(예: 5.75 bpw) 안의 정확 배낭 계획 생성
+python -m app.autotune solve --target llama.cpp-cpu-gguf \
+    --table deploy/gguf_table.json --budget-bits 23/4 --out deploy/plan_575
+# 3. 이미 양자화된 실물 텐서를 재양자화 없이 조립(SHA-256 · 메타데이터 검증 포함)
+python scripts/quantizer/gguf_apply_plan.py --plan deploy/plan_575/solution.json \
+    --table deploy/gguf_table.json --base deploy/q4km.gguf --candidate deploy/q8.gguf \
+    --out deploy/qwen3-575.gguf
+```
+
+- **범위와 구분:** `app.packed_targets`의 목적 함수는 실물 양자화 텐서의 **층별 상대 가중치 제곱오차(SSE) 합**이며, 기존 fake-quant KL 표를 전용하지 않는다. 예산은 decoder projection의 코드+스케일 기준이고 계획은 `runtime_verified=false`로 기록되며, 품질·커널 발화는 대상 런타임에서 별도로 측정한다.
+
+**저비트 커널 발화 및 압축 추론 실측 요약** (Qwen3-0.6B H100 NVL vLLM 0.21.0 · Llama-3.2-1B · YOLO11n, 상세 조건·전체 표는 [실측 근거](docs/evidence/2026-11-26_packed_inference.md)):
+
+| 경로 (모델) | 발화 확인된 저비트 커널 | 품질 (PPL ↓ / mAP ↑) | 상주 가중치·버퍼 | 128+8 지연 (median) | 비고 |
+|---|---|---:|---:|---:|---|
+| 원본 → vLLM BF16 (Qwen3-0.6B) | BF16 GEMM (기준선) | 20.9513 | 1,202.6 MB | 100.4 ms | 비교 기준 |
+| 원본 → GGUF Q8_0 → vLLM / llama.cpp | **GGML MMQ/MMVQ** · CPU `MUL_MAT` | 20.9093 | 643.9 MB | 81.4 ms | 196/196층 Q8_0 확인 |
+| **Target-aware GGUF 5.75 bpw** (Q4_K_M + Q8_0) | **GGML MMQ/MMVQ** · CPU `MUL_MAT` | 28.2457 | 473.9 MB | 83.0 ms | `solve --target` 혼합 배정, 196/196층 일치 |
+| 원본 → HF CT W4A16 → vLLM (Qwen3-0.6B / Llama-3.2-1B) | **Machete** (H100) · **Marlin** (A100) | 29.7899 / 12.7022 | 548.9 / 1,044.0 MB | 110.1 ms (0.6B) | Transformers 기본 로더는 생성 시 BF16 밀집화 |
+| 원형 TriCast 20% 혼합 패키지 (`--mode tiled`) | 행 타일 256행 복원 + FP32 Linear (커널 아님) | 26.4436 | CUDA 할당 **−76.3%** (피크 −56.3%) | — | 2·3·4비트·NF4 혼합 코드 원본 수치 보존 경로 |
+| YOLO11n 혼합 ONNX → ORT / OpenVINO / TensorRT | FP Conv + 정수 가중치 (`auto_b500` 31%) | mAP 31.07 (3런타임 일치) | — | — | 정수 `QLinearConv`(87/87)는 AP −5.44 pp로 보류 |
 
 | 목적 | 경로 |
 |---|---|
-| 기존 TriCast 혼합 코드·층별 변환 유지 | `python -m tricast.pack run --package "$PACK" --device cuda --mode tiled --tile-rows 256 --prompt 'A triangle has'`. PyTorch가 출력 행 단위로 풀어 곱한다. 코드를 잃은 HQQ 층은 패키지에 선언된 BF16 그대로이며, 이 경로는 저비트 전용 커널이 아니다. |
-| NVIDIA에서 표준 W4 서빙 | `python scripts/quantizer/hf_packed_export.py --original-hf "$SRC" --out deploy/w4` → stock vLLM이 읽는 BF16 활성·대칭 group-128 W4 체크포인트. `$SRC`는 지원되는 로컬 단일 shard Qwen3 또는 Llama-3.2-1B 원본이다. 같은 Qwen W4를 Transformers 기본 로더로 생성하면 196개 projection이 모두 밀집화됐다. 압축 상주가 목적이면 검증된 vLLM 경로를 쓴다. |
-| 같은 W4를 CPU에서도 사용 | 공식 llama.cpp 변환기로 **같은 원본**의 F32 GGUF를 만든 뒤 `python scripts/quantizer/hf_packed_gguf.py --original-hf "$SRC" --checkpoint deploy/w4 --template "$F32_GGUF" --llama-cpp "$LLAMA_CPP" --out deploy/w4.gguf`. Q4_0 블록으로 재배치 후 검증한다. 두 파일의 복원 가중치는 같지만 백엔드 산술·logits는 다를 수 있다. |
-| 용량에 맞춘 GGUF | `python -m app.packed_targets`로 실물 GGUF에서 층별 후보와 오차를 측정하고 `python -m app.autotune solve --target llama.cpp-cpu-gguf …` → `scripts/quantizer/gguf_apply_plan.py`. 예산은 decoder projection의 코드·스케일 기준이며 파일 전체나 PPL의 상한이 아니다. |
-| CPU에서 검출 모델 실행 | `scripts/quantizer/yolo_packed_int8.py`는 지원되는 YOLO11n ONNX의 Conv 코드를 부호 있는 INT8로 보존하고 활성값을 별도로 보정한다. ORT CPU에서 QLinearConv로 실행한다. 기존 3·4비트 저장보다 파일이 커질 수 있다. |
+| Target-aware GGUF 혼합 배정 | `python -m app.packed_targets` → `python -m app.autotune solve --target llama.cpp-cpu-gguf …` → `scripts/quantizer/gguf_apply_plan.py`. 실물 GGUF 후보만으로 배정해 재양자화 없이 llama.cpp · vLLM에서 실행한다. |
+| NVIDIA에서 표준 W4 서빙 | `python scripts/quantizer/hf_packed_export.py --original-hf "$SRC" --out deploy/w4` → stock vLLM이 읽는 BF16 활성·대칭 group-128 W4 체크포인트(H100 Machete · A100 Marlin 발화). 압축 상주가 목적이면 기본 Transformers 로더 대신 검증된 vLLM 경로를 쓴다. |
+| 같은 W4를 CPU에서도 사용 | 공식 llama.cpp 변환기로 **같은 원본**의 F32 GGUF를 만든 뒤 `python scripts/quantizer/hf_packed_gguf.py --original-hf "$SRC" --checkpoint deploy/w4 --template "$F32_GGUF" --llama-cpp "$LLAMA_CPP" --out deploy/w4.gguf`. Q4_0 블록으로 재배치 후 복원 가중치를 대조한다. |
+| 기존 TriCast 혼합 코드·층별 변환 유지 | `python -m tricast.pack run --package "$PACK" --device cuda --mode tiled --tile-rows 256 --prompt 'A triangle has'`. 전체 projection을 풀지 않고 출력 행 타일 단위로 곱한다(저비트 전용 커널 아님). |
+| CPU에서 검출 모델 실행 | `scripts/quantizer/yolo_packed_int8.py`는 YOLO11n ONNX의 Conv 코드를 부호 있는 INT8로 보존하고 활성값을 보정해 ORT CPU `QLinearConv`로 실행한다(정확도·RSS 트레이드오프로 기본값은 FP Conv 유지). |
 
-기존 혼합 패키지를 FP32로 풀었다가 W4로 **다시** 양자화하는 것은 위의 직접 W4 생성과 다르다.
-생성 예: `python examples/generate_packed.py deploy/w4 --prompt "What is 2+2?"` (vLLM CUDA). 재양자화 경로에는 `--allow-requantization`이 필요하다. [실제 모델·실행 명령·선택 기준](docs/evidence/2026-11-26_packed_inference.md).
+생성 예: `python examples/generate_packed.py deploy/w4 --prompt "What is 2+2?"` (vLLM CUDA). 기존 혼합 패키지의 재양자화는 `--allow-requantization`을 명시해야 하며 기본값에서 제외한다. [실제 모델·실행 명령·선택 기준](docs/evidence/2026-11-26_packed_inference.md).
 
 ### 검사
 

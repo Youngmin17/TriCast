@@ -42,16 +42,42 @@
 - **설정과 상수**: `config/rag.yaml`은 JSON 문법으로 문서·원장·카탈로그 경로를 지정하고, 검색 상한은 `app/tune_loop.py` 상수(`RAG_LAYERS=6`, `RAG_K=3`, `RAG_CHARS=2400`)로 고정했습니다(프롬프트 길이·비용 제어).
 - **보안 경계와 한계**: 검색 문서(`retrieved`)는 "지시가 아닌 데이터"로 격리 전달됩니다. 코드 검사는 **인용 ID 실존 여부**와 **소수 수치의 반올림 일치**를 확인합니다(정수나 인과 논리 일치는 judge B8 담당이며 현재 보류). 채택 제안의 환각 인용 0건(B2)은 코드 게이트가 없는 ID를 사전 거부한 결과이며, 원 제안 거부 사례는 운영 로그에 남깁니다.
 
-### 코드베이스 구성
+### 디렉터리 구조 (소프트웨어 구조 ①–④ 단계 연결)
 
-| 경로 | 역할 | 핵심 파일 |
-|---|---|---|
-| `src/tricast/` | 양자화 · 칩 산술 에뮬레이션 · 패키징 | `reference/`(정확 연산 기준) · `kernels/`(Triton) · `recipe.py` · `pack.py` · `onnx_export.py` · `rag.py` |
-| `app/` | 웹 앱 · 자동 배분 · AI 루프 · 운영 추적 | `server.py` · `web/tune.html` · `autotune.py` · `packed_targets.py` · `tune_loop.py` · `ledger.py` |
-| `scripts/quantizer/` | 프레임워크 배포 · 다모델 평가 · UI 검증 | `gguf_apply_plan.py` · `hf_packed_export.py` · `yolo_tune.py` · `zimage_tune.py` · `demo_rehearsal.mjs` |
-| `evals/` · `tests/` · `logs/` | AI 정량 평가 · 골든 테스트 · 요청 기록 | `evals/tune_evalset.jsonl`(36건) · `evals/results/history.csv` · `tests/harness/golden_*.yaml` · `logs/trace.jsonl` |
+아래 트리에서 `[①]`–`[④]` 표시는 위 [소프트웨어 구조 그림](assets/readme/architecture.png) 및 `Algorithm 1`의 4단계와 1:1로 대응한다. 상세 모듈 경계 · 불변식 · 위협 목록(T1–T4)은 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) 참조.
 
-상세 모듈 경계 · 불변식 · 보안 위협 목록(T1–T4)은 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)에 있습니다.
+```text
+TriCast/
+├── app/                                # 웹 앱 · 자동 배분 · AI 루프 · 운영 추적
+│   ├── autotune.py                     # [①] 층별 중요도 표 측정 · 동적 계획법 최적 배분 (grid.json)
+│   ├── packed_targets.py               # [①·④] 타깃 실물 후보(GGUF 등) 오차 측정 · solve --target
+│   ├── ledger.py                       # [②] 측정 수치 원장(레코드 ID) 및 RAG 검색 문서 생성
+│   ├── tune_loop.py                    # [②] analyze() 분석 JSON 생성 · 격리 AI 튜닝 루프
+│   ├── tune_agent.py · tune_request.py # [②] AC24 제안 코드 게이트 · AC28 자연어 요청 검사
+│   ├── quantizer_recipe.py             # [③] 격자 → 바이트 동일 레시피 YAML (SHA-256)
+│   ├── server.py · autotune_live.py    # [③] FastAPI 서버 (demo/live/replay) · logs/trace.jsonl 기록
+│   ├── web/                            # [①–③] 5단계 통합 화면(tune.html) · 격자(quantizer.html) · 시연 번들(demo/)
+│   └── tests/                          # [검증] 웹 앱 · Auto-tune · 튜닝 루프 · 배포 내보내기 테스트
+├── src/tricast/                        # 핵심 양자화 · 칩 산술 · 패키징 엔진
+│   ├── reference/                      # [③] 정확 연산 정본 (fp64 · int64 · Fraction)
+│   ├── kernels/                        # [③] Triton GPU 커널 (NADPE CoFDA · GDFS 비트 정확 에뮬레이션)
+│   ├── weight_quant/ · quant/ · nn/    # [①·③] 양자화 15종(GPTQ·AWQ·HQQ·NF4·FP8·MXFP4 등) · 모델 패치
+│   ├── recipe.py · schemas/            # [③] 레시피 YAML 스키마 검증 · 해시(SHA-256)
+│   ├── rag.py                          # [②] BM25 검색기 (계약 검색 search / 근거 검색 search_evidence 분리)
+│   ├── eval/ · analysis.py             # [③] PPL · lm-eval · 레이어별 오차 리포트 · 실행 환경(env) 캡처
+│   └── pack.py · onnx_export.py        # [④] Safetensors 혼합 패키지(--mode tiled) · 실제 비트폭 ONNX 변환
+├── scripts/quantizer/                  # [④] 타깃 프레임워크 배포 · 다모델 파이프라인 · UI 리허설
+│   ├── gguf_apply_plan.py              # [④] solution.json 기반 GGUF 무손실 조립 (vLLM · llama.cpp)
+│   ├── hf_packed_export.py · hf_packed_gguf.py  # [④] 원본 직접 W4A16 (vLLM Machete·Marlin / CPU Q4_0)
+│   ├── yolo_tune.py · openvino_export.py · tensorrt_export.py  # [④] YOLO11n → ONNX · OpenVINO · TensorRT
+│   └── zimage_tune.py · demo_rehearsal.mjs      # [①·검증] Z-Image-Turbo 기록 · 6단계 자동 UI 리허설
+├── config/rag.yaml · configs/          # [②·③] RAG 문서/원장/카탈로그 경로 · 스윕 설정
+├── evals/                              # [검증] 36건 정량 평가(tune_evalset.jsonl) · 러너 · 기준점/R1(history.csv)
+├── logs/trace.jsonl                    # [③] 공개 운영 추적 로그 (원문·비밀값 제외, 17건)
+├── tests/                              # [검증] CPU/GPU 단위 테스트 · 골든 3묶음(harness/golden_*.yaml) · NADPE 벡터
+├── docs/                               # 문제 정의(PROBLEM) · 스펙(SPEC) · 아키텍처(ARCHITECTURE) · 근거(evidence/) · QA
+└── AGENTS.md · CLAUDE.md · constraints.txt  # 에이전트 규칙·용어집 · Python 3.11/3.12 고정 의존성
+```
 
 ---
 
@@ -187,21 +213,5 @@ python evals/run_tune_evals.py --table evals/fixtures/tune_inputs/table.json \
 | `evals/evalset.jsonl` · `judge_prompt.md` · `run_evals.py` | **[`evals/EVAL_DESIGN.md`](evals/EVAL_DESIGN.md)** · **[`evals/tune_evalset.jsonl`](evals/tune_evalset.jsonl)**(36건) · **[`evals/tune_judge_prompt.md`](evals/tune_judge_prompt.md)** · **[`evals/run_tune_evals.py`](evals/run_tune_evals.py)** | v1(`evalset.jsonl` 등)과 구분 |
 | `evals/results/` · `judge_labels.jsonl` · `logs/trace.jsonl` | [`evals/results/<run_id>.json`](evals/results/) · [`evals/results/history.csv`](evals/results/history.csv) · [`evals/judge_labels.jsonl`](evals/judge_labels.jsonl) · [`logs/trace.jsonl`](logs/trace.jsonl) | 기준점 3회 + R1, judge `0.766` 보류 |
 | 검증 · 시연 · 근거 기록 | [`support_matrix.yaml`](support_matrix.yaml) · [`docs/DEMO.md`](docs/DEMO.md) · [`docs/QA.md`](docs/QA.md) · [`docs/evidence/`](docs/evidence/) | NADPE 골든 1,716건 · GPU 896 passed |
-
-<details>
-<summary>소개 슬라이드 보기 (v2 10장)</summary>
-
-<p align="center"><img src="assets/readme/slide-01.png" alt="Slide 1" width="100%"></p>
-<p align="center"><img src="assets/readme/slide-02.png" alt="Slide 2" width="100%"></p>
-<p align="center"><img src="assets/readme/slide-03.png" alt="Slide 3" width="100%"></p>
-<p align="center"><img src="assets/readme/slide-04.png" alt="Slide 4" width="100%"></p>
-<p align="center"><img src="assets/readme/slide-05.png" alt="Slide 5" width="100%"></p>
-<p align="center"><img src="assets/readme/slide-06.gif" alt="Slide 6" width="100%"></p>
-<p align="center"><img src="assets/readme/slide-07.png" alt="Slide 7" width="100%"></p>
-<p align="center"><img src="assets/readme/slide-08.png" alt="Slide 8" width="100%"></p>
-<p align="center"><img src="assets/readme/slide-09.png" alt="Slide 9" width="100%"></p>
-<p align="center"><img src="assets/readme/slide-10.png" alt="Slide 10" width="100%"></p>
-
-</details>
 
 **참고 자료 및 라이선스**: 칩 누산 모델은 NADPE (MICRO'26, [doi:10.5281/zenodo.21505180](https://doi.org/10.5281/zenodo.21505180)) 정의를 따르며, 상세 출처는 [`docs/SPEC.md`](docs/SPEC.md#참고-자료)에 있다. 라이선스: [MIT](LICENSE).

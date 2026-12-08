@@ -2,23 +2,6 @@
 
 > **모델의 층별 비트폭을 자동 배분하고, 칩 산술을 비트 단위로 검증한 뒤, 실제 압축된 형태로 추론 프레임워크에 배포하는 양자화 프레임워크**
 
-<!-- 배포 추론 프레임워크 · 지원 압축 형식 로고 배지 -->
-<p align="center">
-  <img src="https://img.shields.io/badge/vLLM-Machete_%C2%B7_Marlin_%C2%B7_GGML-4F46E5?style=for-the-badge" alt="vLLM">
-  <img src="https://img.shields.io/badge/llama.cpp-CPU_%C2%B7_GPU_GGUF-1E293B?style=for-the-badge&logo=cplusplus&logoColor=38BDF8" alt="llama.cpp">
-  <img src="https://img.shields.io/badge/ONNX_Runtime-MatMulNBits-005CED?style=for-the-badge&logo=onnx&logoColor=white" alt="ONNX Runtime">
-  <img src="https://img.shields.io/badge/OpenVINO-Intel_CPU_IR-0068B5?style=for-the-badge&logo=intel&logoColor=white" alt="OpenVINO">
-  <img src="https://img.shields.io/badge/TensorRT-CUDA_Engine-76B900?style=for-the-badge&logo=nvidia&logoColor=white" alt="TensorRT">
-  <img src="https://img.shields.io/badge/PyTorch_%C2%B7_Triton-Bit--Exact_Emulation-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch Triton">
-</p>
-<p align="center">
-  <img src="https://img.shields.io/badge/GGUF-Q4__K__M_%C2%B7_Q6__K_%C2%B7_Q8__0_%C2%B7_Q4__0-334155?style=flat-square" alt="GGUF">
-  <img src="https://img.shields.io/badge/Safetensors-W4A16_%C2%B7_Packed_Mixed--Bit-FFD21E?style=flat-square&logo=huggingface&logoColor=0F172A" alt="Safetensors">
-  <img src="https://img.shields.io/badge/ONNX-INT4_%C2%B7_INT8_%C2%B7_3--Bit_Packed-005CED?style=flat-square&logo=onnx&logoColor=white" alt="ONNX">
-  <img src="https://img.shields.io/badge/Formats-FP8_%C2%B7_MXFP4/8_%C2%B7_NVFP4_%C2%B7_NF4_%C2%B7_INT2--8-475569?style=flat-square" alt="Low-Bit Formats">
-  <img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.11+">
-</p>
-
 <p align="center"><img src="assets/readme/tune-demo.gif" alt="TriCast Auto-tune 6단계 실제 화면 데모" width="100%"></p>
 <p align="center"><sub>실제 <code>tune.html</code> 6단계 리허설 화면 — 브라우저 최적 배분 계산 · 서버 설정 파일 생성 및 지문(SHA-256) 대조는 실시간 실행, 품질 수치(PPL)는 A100 측정 기록.</sub></p>
 
@@ -26,13 +9,7 @@
 
 ## 소프트웨어 구조와 동작 원리
 
-```mermaid
-flowchart LR
-    A["1. 층별 민감도 측정<br/>한 층만 줄였을 때의<br/>출력 변화 · 가중치 오차 표"] --> B["2. 층별 비트폭 자동 배분<br/>목표 용량 안에서 오차 합이<br/>가장 작은 조합을 정확히 계산"]
-    B --> C["3. AI 세부 설정 · 코드 검증<br/>과거 측정 근거를 인용해 옵션 제안<br/>예산 · 근거 위반은 코드가 사전 차단"]
-    C --> D["4. 칩 산술 검증 · 압축 조립<br/>설정 파일(YAML) 1장으로 고정<br/>타깃 프레임워크 포맷 무손실 조립"]
-    D --> E["5. 추론 프레임워크 실행<br/>vLLM · llama.cpp · ONNX Runtime<br/>OpenVINO · TensorRT"]
-```
+<p align="center"><img src="assets/readme/architecture.png" alt="TriCast 소프트웨어 구조: 층별 민감도 측정 → 비트폭 배분·AI 튜닝 → 레시피·칩 산술 검증 → 가중치 압축 형식(GGUF·Safetensors·ONNX) 및 추론 프레임워크(vLLM·llama.cpp·ONNX Runtime·OpenVINO·TensorRT·PyTorch) 배포" width="100%"></p>
 
 ### 알고리즘을 쉽게 풀어서 설명하면
 

@@ -11,7 +11,9 @@
 
 <p align="center"><img src="assets/readme/architecture.png" alt="TriCast 소프트웨어 구조: 중요도 지표 측정 → 휴리스틱 배분 · 분석 JSON 기반 AI 튜닝 → 레시피 · 칩 산술 검증 → 가중치 압축 형식(GGUF · Safetensors · ONNX) 및 추론 프레임워크(vLLM · llama.cpp · ONNX Runtime · OpenVINO · TensorRT · PyTorch) 실행" width="100%"></p>
 
-### 알고리즘을 쉽게 풀어서 설명하면
+### 알고리즘 시각화 및 동작 원리
+
+<p align="center"><img src="assets/readme/algorithm.png" alt="TriCast 알고리즘 단계별 시각화: 층별 중요도 표 측정 → 동적 계획법 196층 배분 지도 → 분석 JSON 기반 AI 4라운드 튜닝 및 코드 검증 게이트 → 단계별 PPL 개선 실측" width="100%"></p>
 
 1. **중요도 지표 측정 (`app/autotune.py`, `app/packed_targets.py` → `table.json`)**
    - 층 내부의 단순 오차만 보면 실제 모델 품질 순위를 맞추지 못합니다. 그래서 **모델 탐색**에서는 Qwen3-0.6B의 196개 층 중 **딱 한 층만** 후보 16종(양자화 15종 + BF16 유지)으로 바꿨을 때 **모델 전체의 다음 토큰 예측 확률 분포가 원본에서 얼마나 달라지는지**(패치 바닥 오차를 뺀 `max(0, 변화량 − 바닥)`)를 중요도 지표로 잽니다.

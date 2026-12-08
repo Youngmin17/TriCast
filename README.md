@@ -34,34 +34,7 @@
 
 ### 알고리즘 의사 코드
 
-```text
-입력: 원본 모델 M (디코더 Linear 층 집합 L), 목표 평균 비트 B, 후보 방법 목록 C
-
-1. [중요도 측정] 각 층 i ∈ L, 각 후보 m ∈ C 에 대해:
-     오차[i][m] = max(0, 단층_출력분포변화[i][m] - 패치_바닥오차[i])   # BF16 유지 = 0
-                  # 타깃 GGUF 배포 시: 실물 압축 가중치와 원본의 상대 제곱 오차 (가중치 없음)
-     비용[i][m] = 층 i 를 방법 m 으로 저장할 때의 비트 수 (디코더 Linear 가중치 기준)
-
-2. [휴리스틱 최적 배분] 가산 근사(Σ 오차[i][m_i]) 아래 동적 계획법으로 정확 해 계산 (1초 이내):
-     현재_최선 = argmin Σ_i 오차[i][m_i]   단, (Σ_i 비용[i][m_i]) / 디코더_Linear_파라미터수 ≤ B
-     → grid.json (또는 타깃 배포용 solution.json, runtime_verified=false)
-
-3. [분석 JSON + 검색 증강 AI 튜닝] (최대 R 라운드, 2라운드 연속 무개선 또는 stop 시 중단):
-     상위_손실층 = 현재_최선에서 오차 기여가 큰 상위 12층 (원장 검색은 상위 6층)
-     근거_문서   = 원장_검색(질의 = 상위_손실층)            # 숫자마다 원장 ID 포함 (catalogs=[])
-     방법_카드   = 카탈로그_검색(현재 사용 중인 방법별 1건)   # 별도 경로 (ledgers=[])
-     분석_JSON   = {best, history, refused_last_round, loss_concentration, tabled_moves,
-                    predicted_vs_measured, option_space, catalog: 방법_카드, retrieved: 근거_문서}
-     제안목록    = 격리된_AI_에이전트(분석_JSON)             # 도구/MCP 없음 · 스키마 · 비용 상한 강제
-     통과목록    = [p for p in 제안목록 if 코드_검증(p, 예산=B, 원장=측정_원장) == 통과]
-     실측결과    = GPU_검증_측정(통과목록, split=validation) # 라운드 단위 측정 (test PPL 은 루프 밖)
-     if 실측결과 개선: 현재_최선 = 최선_제안
-
-4. [레시피 고정 · 압축 파일 생성 · 추론 프레임워크 실행]:
-     • 탐색 배정 → recipe.yaml (SHA-256) → Safetensors 패키지(--mode tiled) 또는 ONNX 변환
-     • 타깃 GGUF 계획(solution.json) → gguf_apply_plan.py 무손실 조립 → vLLM · llama.cpp
-     • 원본 직접 W4 → hf_packed_export.py → vLLM (Machete · Marlin) / llama.cpp (Q4_0)
-```
+<p align="center"><img src="assets/readme/algorithm_pseudocode.png" alt="Algorithm 1: TriCast 층별 비트폭 자동 배분 · 검색 증강 AI 튜닝 · 타깃 추론 프레임워크 배포 의사 코드" width="96%"></p>
 
 ### 검색 증강(RAG) 사용 방식
 
